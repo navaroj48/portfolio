@@ -2,7 +2,7 @@
 
 [![GitHub Profile](https://img.shields.io/badge/GitHub-navarojreddy48-181717?style=flat-square&logo=github)](https://github.com/navarojreddy48)
 [![LinkedIn Profile](https://img.shields.io/badge/LinkedIn-navarojreddy48-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/navarojreddy48)
-[![Portfolio Website](https://img.shields.io/badge/Website-Live%20Portfolio-4263EB?style=flat-square)](https://navarojreddy48.github.io/Portfolio/)
+[![Portfolio Website](https://img.shields.io/badge/Website-Live%20Portfolio-4263EB?style=flat-square)](https://navaroj.netlify.app/)
 
 Welcome to the source repository for the personal portfolio of **Pulasani Navaroj Reddy**, a Computer Science Engineering (AI & ML) student at MLR Institute of Technology, Hyderabad. 
 
@@ -25,10 +25,10 @@ This portfolio showcases end-to-end projects spanning **Machine Learning, Comput
 
 | Project | Tech Stack | Highlights | Links |
 | :--- | :--- | :--- | :--- |
-| **NeuroInsight** | React, TypeScript, FastAPI, PyTorch, Grad-CAM, SHAP | Explainable Multimodal AI system for Alzheimer's disease progression (CN, MCI, AD) combining 3D MRI, PET scans, and clinical biomarkers with 3D Grad-CAM overlays. | [Repo](https://github.com/navarojreddy48/NeuroInsight) |
+| **NeuroInsight** | React, TypeScript, FastAPI, PyTorch, Grad-CAM, SHAP | Explainable Multimodal AI system for Alzheimer's disease progression (CN, MCI, AD) combining 3D MRI, FDG-PET scans, and six clinical biomarkers with 3D Grad-CAM overlays. Reached 95.65% precision on Alzheimer's detection across 80 held-out test subjects. | [Repo](https://github.com/navarojreddy48/NeuroInsight) |
 | **Cotton Leaf Disease Prediction** | Python, OpenCV, Scikit-learn, Flask | Computer vision system that identifies and classifies foliar disease in cotton crops to support early agricultural intervention. | [Repo](https://github.com/navarojreddy48/Cotton-Leaf-Disease-Prediction-with-OpenCV) · [Demo](https://cotton-leaf-disease-prediction-with.onrender.com/) |
 | **Hostel Connect** | React, Flask, MySQL, JWT, Agentic AI | Comprehensive operations platform featuring 5 role-based dashboards (Admin, Warden, Student, Security, Technician) with an agentic monitoring layer for automated alerts. | [Repo](https://github.com/navarojreddy48/automated_hostel_operations_platflorm_using_agentic_ai) · [Demo](https://hostelconnect.site/) |
-| **NeuroFleetX** | React, Java Spring Boot, PostgreSQL, Vite | Microservices-driven urban fleet operations platform with vehicle tracking, predictive maintenance alerts, and driver/manager portals. | [Repo](https://github.com/varshith8925/NeurofleetX) |
+| **NeuroFleetX** | React, Java Spring Boot, MySQL, Vite | Team project (my role: frontend and database management). Microservices-driven urban fleet operations platform with vehicle tracking, predictive maintenance alerts, and driver/manager portals. | [Repo](https://github.com/navarojreddy48/NeuroFleetX) |
 | **Restaurant Competitor Price Watcher** | React, Flask, MySQL, BeautifulSoup | Competitor menu scraping engine with scheduled data pipelines, pricing analytics, and automated price-drop notifications. | [Repo](https://github.com/navarojreddy48/PriceWatcher_AI) |
 
 ---
@@ -49,7 +49,7 @@ portfolio/
 ├── index.html                 # Main portfolio HTML with semantic markup
 ├── styles.css                 # Responsive styling, design tokens & animations
 ├── script.js                  # Navigation, filter logic, GitHub API integration
-├── 23R21A66H4.pdf             # Downloadable resume
+├── Navaroj-Reddy-Resume.pdf   # Downloadable resume
 ├── README.md                  # Project documentation
 ├── QA_REPORT.md               # Accessibility & readability verification report
 └── src/
