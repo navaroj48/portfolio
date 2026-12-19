@@ -13,7 +13,7 @@ This portfolio showcases end-to-end projects spanning **Machine Learning, Comput
 ## ⚡ Highlights & Features
 
 - **Zero Heavy Frameworks:** Hand-crafted using vanilla HTML5, modern semantic CSS3, and modular ES6+ JavaScript for instant load times and zero build dependencies.
-- **Visual Identity & Custom SVGs:** Bespoke SVG branding, responsive project cover illustrations, and custom badge icons.
+- **Visual Identity & Custom SVGs:** Bespoke SVG branding, real project screenshots, and custom badge icons.
 - **Live GitHub Activity:** Dynamic client-side integration with the GitHub REST API displaying public repository count, followers, and recently updated repositories.
 - **Interactive Project Filtering:** Accessible, filterable gallery (`All`, `AI & machine learning`, `Full-stack`) with live screen-reader announcements (`aria-live`).
 - **Interactive Polish:** Subtle mouse spotlight effects, rotating role badges, smooth internal anchors, and mobile-friendly responsive navigation.
@@ -56,7 +56,7 @@ portfolio/
     └── assets/
         ├── branding/          # Custom SVG logos & monogram marks
         ├── certificates/      # Certification badges
-        ├── project-covers/    # Visual SVG covers for project cards
+        ├── project-covers/    # Project screenshots and cover art
         └── project-logos/     # Vector logos for individual projects
 ```
 
