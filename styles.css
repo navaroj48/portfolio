@@ -330,8 +330,5 @@ html,body{max-width:100%;overflow-x:clip}
 .project-visual.shot img{position:static;height:auto;object-fit:contain;filter:none;border-radius:10px;border:1px solid var(--line);box-shadow:0 24px 48px -24px #000}
 .project-card.banner .project-body{padding:44px}
 .project-card.visual-left .project-visual{order:0}
-.photo-credit{font-size:var(--font-support);color:var(--muted)}
-.photo-credit a{text-decoration:underline;text-underline-offset:3px}
-.photo-credit a:hover{color:var(--accent)}
 @media (max-width:1000px){.project-card .project-visual.shot{min-height:0!important;padding:20px}}
 @media (max-width:700px){.project-card .project-visual.shot{padding:14px}.project-card.banner .project-body{padding:28px}}
