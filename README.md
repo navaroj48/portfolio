@@ -56,7 +56,7 @@ portfolio/
     └── assets/
         ├── branding/          # Custom SVG logos & monogram marks
         ├── certificates/      # Certification badges
-        ├── project-covers/    # Project screenshots and cover art
+        ├── project-covers/    # Project screenshots
         └── project-logos/     # Vector logos for individual projects
 ```
 

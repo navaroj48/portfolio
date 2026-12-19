@@ -328,15 +328,10 @@ html,body{max-width:100%;overflow-x:clip}
 /* ===== Project screenshots ===== */
 .project-visual.shot{display:grid;place-items:center;padding:28px;background:radial-gradient(circle at 30% 20%,#232c55,var(--bg-2) 72%)}
 .project-visual.shot img{position:static;height:auto;object-fit:contain;filter:none;border-radius:10px;border:1px solid var(--line);box-shadow:0 24px 48px -24px #000}
-.project-card.wide{grid-template-columns:1fr}
-.project-card.wide .project-visual,.project-card.cotton .project-visual{min-height:0;height:300px}
-.project-card.wide .project-visual.shot{display:block;padding:0}
-.project-card.wide .project-visual.shot img{height:100%;object-fit:cover;object-position:left top;border:0;border-radius:0}
-@media (max-width:1000px){
-  .project-card.featured .project-visual.shot,.project-card.banner .project-visual.shot{min-height:0;padding:20px}
-  .project-card.wide .project-visual,.project-card.cotton .project-visual{height:260px}
-}
-@media (max-width:700px){
-  .project-card.featured .project-visual.shot,.project-card.banner .project-visual.shot{padding:14px}
-  .project-card.wide .project-visual,.project-card.cotton .project-visual{height:210px}
-}
+.project-card.banner .project-body{padding:44px}
+.project-card.visual-left .project-visual{order:0}
+.photo-credit{font-size:var(--font-support);color:var(--muted)}
+.photo-credit a{text-decoration:underline;text-underline-offset:3px}
+.photo-credit a:hover{color:var(--accent)}
+@media (max-width:1000px){.project-card .project-visual.shot{min-height:0!important;padding:20px}}
+@media (max-width:700px){.project-card .project-visual.shot{padding:14px}.project-card.banner .project-body{padding:28px}}
