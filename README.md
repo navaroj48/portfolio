@@ -58,6 +58,7 @@ portfolio/
     └── assets/
         ├── branding/          # Custom SVG logos & monogram marks
         ├── certificates/      # Certificate images and badge
+        ├── resume/            # Resume page image for the popup
         ├── hero/              # Before and marked leaf photos for the lens
         ├── project-covers/    # Project screenshots
         └── project-logos/     # Vector logos for individual projects

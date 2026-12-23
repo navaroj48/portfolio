@@ -185,25 +185,30 @@ if (canRefractBehind && 'ResizeObserver' in window) new ResizeObserver(() => {
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage); else measure();
 })();
 
-/* ---------- Certificate popup ----------
-   Each link points at its certificate image, so it still works without script.
-   data-cert holds the image size; data-second is an optional second page. */
+/* ---------- Certificate and resume popup ----------
+   Each link points at the real file, so it still works without script.
+   data-cert holds the image size and data-second an optional second page.
+   data-sheet names a template to show instead, with a button to download the file. */
 const certDialog = $('certDialog');
 if (certDialog.showModal) {
   const certFrame = $('certFrame');
   document.querySelectorAll('[data-cert]').forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    const title = (link.closest('.cert')?.querySelector('h3') || link.querySelector('b')).textContent;
+    const sheet = link.dataset.sheet && $(link.dataset.sheet);
+    const title = sheet ? 'Resume' : (link.closest('.cert')?.querySelector('h3') || link.querySelector('b')).textContent;
     const [width, height] = link.dataset.cert.split('x');
     const pages = [link.getAttribute('href'), link.dataset.second].filter(Boolean);
-    certFrame.replaceChildren(...pages.map((src, i) => {
+    if (sheet) certFrame.replaceChildren(sheet.content.cloneNode(true));
+    else certFrame.replaceChildren(...pages.map((src, i) => {
       const image = new Image(width, height);
       image.alt = pages.length > 1 ? `${title}, page ${i + 1} of ${pages.length}` : title;
       image.src = src;
       return image;
     }));
-    certFrame.tabIndex = pages.length > 1 ? 0 : -1;
+    certFrame.tabIndex = sheet || pages.length > 1 ? 0 : -1;
+    certDialog.classList.toggle('is-sheet', Boolean(sheet));
+    $('certDownload').hidden = !sheet;
     $('certTitle').textContent = title;
     certDialog.style.setProperty('--shape', width / height * (pages.length > 1 ? .85 : 1)); // Leaves the next page peeking in.
     certDialog.showModal();

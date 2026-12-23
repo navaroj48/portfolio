@@ -74,7 +74,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <a class="btn btn-primary btn-small" href="Navaroj-Reddy-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="btn btn-primary btn-small" data-cert="1600x2071" data-sheet="resumeSheet" href="Navaroj-Reddy-Resume.pdf">Resume</a>
         <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme"><span class="theme-track"><svg class="ico"><use href="#i-sun"/></svg><svg class="ico"><use href="#i-moon"/></svg><span class="theme-knob"></span></span></button>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
       </div>
@@ -87,7 +87,7 @@
         <h1 id="hero-title" class="hero-name">Pulasani <span>Navaroj Reddy</span></h1>
         <p class="hero-tagline">I teach models to see. <span>I build the apps around them.</span></p>
         <p class="subtitle">I build machine learning models, full-stack web apps and agentic AI systems. Computer science student at MLR Institute of Technology, working across machine learning, agentic AI and full-stack web. From a cotton-leaf classifier to a five-role hostel platform, I like projects that end in something people can open and use.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#projects">See what I&rsquo;ve built</a><a class="btn btn-glass glass" href="Navaroj-Reddy-Resume.pdf" target="_blank" rel="noopener">Read my resume</a><a class="text-link" href="#contact">Get in touch</a></div>
+        <div class="hero-actions"><a class="btn btn-primary" href="#projects">See what I&rsquo;ve built</a><a class="btn btn-glass glass" data-cert="1600x2071" data-sheet="resumeSheet" href="Navaroj-Reddy-Resume.pdf">Read my resume</a><a class="text-link" href="#contact">Get in touch</a></div>
       </div>
       <figure class="hero-lens">
         <div class="lens-stage" id="lensStage">
@@ -286,9 +286,25 @@
     </div>
   </footer>
 
+  <!-- The resume page shown in the popup. The links sit over the ones printed on the page, so update both when the PDF changes. -->
+  <template id="resumeSheet">
+    <div class="sheet">
+      <img src="src/assets/resume/resume.webp" alt="Resume of Pulasani Navaroj Reddy. Download the PDF for a text version." width="1600" height="2071">
+      <a href="https://www.linkedin.com/in/navarojreddy48/" target="_blank" rel="noopener" aria-label="LinkedIn" style="left:64.52%;top:4.48%;width:22.80%;height:1.52%"></a>
+      <a href="https://github.com/navarojreddy48" target="_blank" rel="noopener" aria-label="GitHub" style="left:31.71%;top:6.01%;width:19.75%;height:1.75%"></a>
+      <a href="https://navaroj.netlify.app/" target="_blank" rel="noopener" aria-label="Portfolio website" style="left:52.78%;top:6.01%;width:15.51%;height:1.75%"></a>
+      <a href="https://github.com/navarojreddy48/NeuroInsight" target="_blank" rel="noopener" aria-label="NeuroInsight code" style="left:52.52%;top:30.26%;width:7.02%;height:1.52%"></a>
+      <a href="https://github.com/navarojreddy48/automated_hostel_operations_platflorm_using_agentic_ai" target="_blank" rel="noopener" aria-label="Hostel Connect code" style="left:60.52%;top:41.92%;width:7.03%;height:1.52%"></a>
+      <a href="https://hostelconnect.site/" target="_blank" rel="noopener" aria-label="Hostel Connect live demo" style="left:67.24%;top:41.92%;width:9.64%;height:1.52%"></a>
+      <a href="src/assets/certificates/infosys-springboard.webp" target="_blank" rel="noopener" aria-label="Infosys Springboard certificate" style="left:30.89%;top:56.93%;width:9.12%;height:1.52%"></a>
+      <a href="src/assets/certificates/pearson-mepro-level-10.webp" target="_blank" rel="noopener" aria-label="Pearson MePro certificate" style="left:39.78%;top:77.10%;width:9.12%;height:1.52%"></a>
+      <a href="src/assets/certificates/agentic-ai.webp" target="_blank" rel="noopener" aria-label="Agentic AI certificate" style="left:20.92%;top:80.10%;width:9.12%;height:1.52%"></a>
+      <a href="src/assets/certificates/cisco-python.webp" target="_blank" rel="noopener" aria-label="Cisco Python certificate" style="left:43.51%;top:83.09%;width:9.12%;height:1.52%"></a>
+    </div>
+  </template>
   <dialog class="cert-dialog" id="certDialog" aria-labelledby="certTitle">
     <div class="cert-panel glass">
-      <div class="cert-bar"><h2 id="certTitle"></h2><button class="cert-close" id="certClose" type="button" aria-label="Close certificate"><span></span><span></span></button></div>
+      <div class="cert-bar"><h2 id="certTitle"></h2><a class="btn btn-primary btn-small" id="certDownload" href="Navaroj-Reddy-Resume.pdf" download hidden><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Download</a><button class="cert-close" id="certClose" type="button" aria-label="Close"><span></span><span></span></button></div>
       <div class="cert-frame" id="certFrame"></div>
     </div>
   </dialog>
