@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopDesk case study | Navaroj Reddy</title>
+  <meta name="description" content="ShopDesk is billing software for shops that sell fertilizer, seed and pesticide. Case study with architecture, workflow and tech stack." />
+  <link rel="icon" type="image/svg+xml" href="../src/assets/branding/pnr-mark.svg" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="canonical" href="https://navaroj.netlify.app/projects/shopdesk.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://navaroj.netlify.app/projects/shopdesk.html" />
+  <meta property="og:title" content="ShopDesk case study" />
+  <meta property="og:description" content="ShopDesk is billing software for shops that sell fertilizer, seed and pesticide. Case study with architecture, workflow and tech stack." />
+  <meta property="og:image" content="https://navaroj.netlify.app/src/assets/branding/og-shopdesk.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header class="site-header">
+    <nav class="nav glass" aria-label="Main navigation">
+      <a class="logo" href="../" aria-label="Pulasani Navaroj Reddy, home"><svg viewBox="4 4 100 32" width="78" height="25" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="round"><path d="M8 32V8h10a8 8 0 010 16H8"/><path d="M38 32V8M60 32V8"/><path class="logo-accent" d="M38 8l22 24"/><path d="M72 32V8h10a8 8 0 010 16H72"/><path class="logo-accent" d="M80 24l12 8"/></g><circle class="logo-dot" cx="100" cy="31" r="2.6"/></svg></a>
+      <a class="btn btn-quiet btn-small back-link" href="../#projects"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>All projects</a>
+    </nav>
+  </header>
+  <main id="main" class="case container" tabindex="-1">
+    <header class="case-hero">
+      <img class="proj-logo" src="../src/assets/project-logos/shopdesk.svg" alt="" width="64" height="64">
+      <h1>ShopDesk</h1>
+      <p class="section-intro">Billing, stock and accounts for a farm supplies shop</p>
+      <dl class="case-facts"><div><dt>Date</dt><dd>Dec 2026</dd></div><div><dt>Type</dt><dd>Freelance Windows desktop app</dd></div><div><dt>Users</dt><dd>One owner, one PC</dd></div><div><dt>Status</dt><dd>Development preview</dd></div></dl>
+      <a class="case-cover" href="../src/assets/project-covers/shopdesk.webp" data-shot><img src="../src/assets/project-covers/shopdesk.webp" srcset="../src/assets/project-covers/shopdesk-720.webp 720w, ../src/assets/project-covers/shopdesk.webp 1280w" sizes="(max-width: 1160px) calc(100vw - 40px), 1160px" alt="ShopDesk dashboard with daily sales, monthly performance and recent bills, using sample data" width="1280" height="806" fetchpriority="high"></a>
+    </header>
+    <section class="case-section" aria-labelledby="overview">
+      <h2 id="overview">Overview</h2>
+      <div class="case-copy"><p>ShopDesk is billing software for shops that sell fertilizer, seed and pesticide. It handles the whole counter: GST bills, purchases, stock by batch, customer dues, the cash book and reports for each financial year.</p><p>These shops have needs that general billing apps often miss. Products expire, farmers buy on credit and pay later, and dues are followed up village by village. The owner also needs to work when the internet is down, so every record stays on the shop&rsquo;s own computer.</p><p>The app is a <strong>development preview</strong>. Printed bills carry a test-copy label until the tax rules, opening balances and shop printer have been checked for official use.</p></div>
+    </section>
+    <section class="case-section" aria-labelledby="architecture">
+      <h2 id="architecture">Architecture</h2>
+      <div>
+        <p class="case-lead">There is no server. The screens run in a locked-down window and can only ask the desktop process to do things. That process checks each request and writes to a local database.</p>
+        <ol class="arch" aria-label="ShopDesk architecture, from top to bottom">
+          <li><p class="arch-label">Screens</p><ul><li><b>React and TypeScript</b><span>Billing, purchases, stock, accounts and reports</span></li></ul></li>
+          <li><p class="arch-label">Secure bridge</p><ul><li><b>Electron preload</b><span>A fixed list of commands, with no direct file or database access</span></li></ul></li>
+          <li><p class="arch-label">Desktop process</p><ul><li><b>Validation</b><span>Zod schemas and sign-in checks</span></li><li><b>Business rules</b><span>GST, stock, dues and year opening</span></li></ul></li>
+          <li><p class="arch-label">Storage</p><ul><li><b>SQLite</b><span>Bills, stock movements and ledgers</span></li><li><b>Encrypted backups</b><span>AES-256-GCM snapshots</span></li></ul></li>
+          <li><p class="arch-label">Output</p><ul><li><b>Invoices</b><span>A4, A5 and 80 mm thermal</span></li><li><b>Exports</b><span>PDF and Excel</span></li></ul></li>
+        </ol>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="workflow">
+      <h2 id="workflow">Workflow</h2>
+      <ol class="steps"><li><h3>Receive stock</h3><p>A supplier bill adds products by batch, with manufacturing and expiry dates.</p></li><li><h3>Start a bill</h3><p>The owner finds the customer by phone, name or village, and sees any previous balance.</p></li><li><h3>Add products</h3><p>Rates and GST fill in automatically. The oldest usable batch is picked first, or one can be chosen by hand.</p></li><li><h3>Take payment</h3><p>Cash, UPI, card and credit can be combined on one bill.</p></li><li><h3>Review and confirm</h3><p>The bill, stock and customer balance are saved together, or not at all.</p></li><li><h3>Print and follow up</h3><p>The invoice prints in English or Telugu, and unpaid amounts move to the customer&rsquo;s ledger.</p></li></ol>
+    </section>
+    <section class="case-section" aria-labelledby="details">
+      <h2 id="details">Key details</h2>
+      <ul class="case-feats"><li><h3>Money is never rounded by accident</h3><p>Amounts are calculated as whole paise, so CGST, SGST and discounts always add up to the bill total.</p></li><li><h3>No double bills</h3><p>Each sale carries its own request number. Pressing save twice still creates one bill.</p></li><li><h3>Built for the keyboard</h3><p>Function keys cover products, customers, payment, review and printing. Unfinished bills are saved as drafts.</p></li><li><h3>Tested</h3><p>All 129 automated tests pass, covering tax, stock, payments, backups and year opening.</p></li></ul>
+    </section>
+    <section class="case-section" aria-labelledby="stack">
+      <h2 id="stack">Tech stack</h2>
+      <dl class="case-stack"><div><dt>Desktop</dt><dd><ul class="chips"><li>Electron</li></ul></dd></div><div><dt>Frontend</dt><dd><ul class="chips"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul></dd></div><div><dt>Database</dt><dd><ul class="chips"><li>SQLite</li></ul></dd></div><div><dt>Validation and security</dt><dd><ul class="chips"><li>Zod</li><li>Argon2id</li><li>AES-256-GCM</li></ul></dd></div><div><dt>Documents</dt><dd><ul class="chips"><li>ExcelJS</li><li>PDF</li><li>UPI QR codes</li></ul></dd></div><div><dt>Testing</dt><dd><ul class="chips"><li>Node.js test runner</li><li>Testing Library</li><li>Playwright</li></ul></dd></div></dl>
+    </section>
+    <section class="case-section case-wide" aria-labelledby="screens">
+      <h2 id="screens">Screens</h2>
+      <div class="case-shots">
+          <figure><a href="../src/assets/project-shots/shopdesk-bill.webp" data-shot><img src="../src/assets/project-shots/shopdesk-bill.webp" alt="Reviewing a bill before it is saved, with GST split and the customer’s previous balance." width="1280" height="924" loading="lazy"></a><figcaption>Reviewing a bill before it is saved, with GST split and the customer&rsquo;s previous balance.</figcaption></figure>
+          <figure><a href="../src/assets/project-shots/shopdesk-stock.webp" data-shot><img src="../src/assets/project-shots/shopdesk-stock.webp" alt="Stock by product and batch, with expiry alerts and reorder suggestions." width="1280" height="806" loading="lazy"></a><figcaption>Stock by product and batch, with expiry alerts and reorder suggestions.</figcaption></figure>
+          <figure><a href="../src/assets/project-shots/shopdesk-gst.webp" data-shot><img src="../src/assets/project-shots/shopdesk-gst.webp" alt="GST sales register for the financial year. The shop, customers and figures shown are all samples." width="1280" height="806" loading="lazy"></a><figcaption>GST sales register for the financial year. The shop, customers and figures shown are all samples.</figcaption></figure>
+      </div>
+    </section>
+    <section class="case-end glass" aria-labelledby="code">
+      <h2 id="code">Want to see it working?</h2>
+      <p>This is freelance work, so the source code is private. I&rsquo;m happy to walk you through it.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="../#contact">Ask me about it</a></div>
+    </section>
+    <a class="case-next" href="hostel-connect.html"><span>Next project</span><b>Hostel Connect</b></a>
+  </main>
+  <footer class="footer"><div class="container"><p>&copy; Pulasani Navaroj Reddy &middot; Hand-built in Hyderabad</p></div></footer>
+  <dialog class="cert-dialog" id="shotDialog" aria-labelledby="shotTitle">
+    <div class="cert-panel glass">
+      <div class="cert-bar"><h2 id="shotTitle">ShopDesk</h2><button class="cert-close" id="shotClose" type="button" aria-label="Close"><span></span><span></span></button></div>
+      <div class="cert-frame" id="shotFrame"></div>
+    </div>
+  </dialog>
+  <script src="../project.js"></script>
+</body>
+</html>
