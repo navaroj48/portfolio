@@ -186,28 +186,32 @@ if (canRefractBehind && 'ResizeObserver' in window) new ResizeObserver(() => {
 })();
 
 /* ---------- Certificate popup ----------
-   Links keep their normal address, so they still work without script or with a modified click. */
+   Each link points at its certificate image, so it still works without script.
+   data-cert holds the image size; data-second is an optional second page. */
 const certDialog = $('certDialog');
 if (certDialog.showModal) {
-  const removeFrame = () => $('certFrame').querySelector('iframe')?.remove();
+  const certFrame = $('certFrame');
   document.querySelectorAll('[data-cert]').forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     const title = (link.closest('.cert')?.querySelector('h3') || link.querySelector('b')).textContent;
-    const frame = document.createElement('iframe');
-    /* No popups allowed, so the viewer's own button can't send visitors off to Drive. */
-    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-    frame.src = link.href.replace(/\/view.*$/, '/preview');
-    frame.title = title;
+    const [width, height] = link.dataset.cert.split('x');
+    const pages = [link.getAttribute('href'), link.dataset.second].filter(Boolean);
+    certFrame.replaceChildren(...pages.map((src, i) => {
+      const image = new Image(width, height);
+      image.alt = pages.length > 1 ? `${title}, page ${i + 1} of ${pages.length}` : title;
+      image.src = src;
+      return image;
+    }));
+    certFrame.tabIndex = pages.length > 1 ? 0 : -1;
     $('certTitle').textContent = title;
-    removeFrame();
-    $('certFrame').append(frame);
+    certDialog.style.setProperty('--shape', width / height * (pages.length > 1 ? .85 : 1)); // Leaves the next page peeking in.
     certDialog.showModal();
+    certFrame.scrollTop = 0;
   }));
   $('certClose').addEventListener('click', () => certDialog.close());
   /* The panel fills the dialog, so a click on the dialog itself is a click outside. */
   certDialog.addEventListener('click', event => { if (event.target === certDialog) certDialog.close(); });
-  certDialog.addEventListener('close', removeFrame);
 }
 
 /* ---------- Contact form: writes the message in the visitor's own email app ---------- */
