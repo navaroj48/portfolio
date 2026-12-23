@@ -3,22 +3,6 @@ const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 $('year').textContent = new Date().getFullYear();
 
-/* ---------- Theme ---------- */
-const themeBtn = $('themeBtn');
-function setTheme(theme) {
-  root.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0b0b0d' : '#f5f5f7';
-  themeBtn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
-}
-function savedTheme() { try { return localStorage.getItem('theme'); } catch { return null; } }
-setTheme(root.dataset.theme || 'light');
-themeBtn.addEventListener('click', () => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('theme', next); } catch { /* Storage blocked: the choice lasts for this visit. */ }
-  setTheme(next);
-});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => { if (!savedTheme()) setTheme(event.matches ? 'dark' : 'light'); });
-
 /* ---------- Mobile menu ---------- */
 const menuBtn = $('menuBtn');
 const navLinks = $('navLinks');

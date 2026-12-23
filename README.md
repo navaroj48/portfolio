@@ -16,7 +16,7 @@ This portfolio showcases end-to-end projects spanning **Machine Learning, Comput
 - **Visual Identity & Custom SVGs:** Bespoke SVG branding, real project screenshots, and custom badge icons.
 - **Live GitHub Activity:** Dynamic client-side integration with the GitHub REST API displaying public repository count, followers, and recently updated repositories.
 - **Interactive Project Filtering:** Accessible, filterable gallery (`All`, `AI & machine learning`, `Full-stack`) with live screen-reader announcements (`aria-live`).
-- **Glass Design System:** Translucent surfaces, light and dark themes, and shared design tokens in plain CSS, with solid fallbacks where background blur is unsupported or transparency is reduced.
+- **Glass Design System:** Translucent dark surfaces and shared design tokens in plain CSS, with solid fallbacks where background blur is unsupported or transparency is reduced.
 - **Interactive Hero:** A movable lens over a cotton leaf photo shows what the disease detection app marks. It works with mouse, touch and arrow keys.
 - **Restrained Motion:** Short spring transitions and reveals that switch off with `prefers-reduced-motion`.
 - **Accessibility & Contrast Focused:** Audited color contrast ratios (WCAG AA compliant), skip-to-content links, visible focus outlines, and keyboard accessibility.
