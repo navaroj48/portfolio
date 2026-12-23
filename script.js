@@ -185,6 +185,31 @@ if (canRefractBehind && 'ResizeObserver' in window) new ResizeObserver(() => {
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage); else measure();
 })();
 
+/* ---------- Certificate popup ----------
+   Links keep their normal address, so they still work without script or with a modified click. */
+const certDialog = $('certDialog');
+if (certDialog.showModal) {
+  const removeFrame = () => $('certFrame').querySelector('iframe')?.remove();
+  document.querySelectorAll('[data-cert]').forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const title = (link.closest('.cert')?.querySelector('h3') || link.querySelector('b')).textContent;
+    const frame = document.createElement('iframe');
+    /* No popups allowed, so the viewer's own button can't send visitors off to Drive. */
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+    frame.src = link.href.replace(/\/view.*$/, '/preview');
+    frame.title = title;
+    $('certTitle').textContent = title;
+    removeFrame();
+    $('certFrame').append(frame);
+    certDialog.showModal();
+  }));
+  $('certClose').addEventListener('click', () => certDialog.close());
+  /* The panel fills the dialog, so a click on the dialog itself is a click outside. */
+  certDialog.addEventListener('click', event => { if (event.target === certDialog) certDialog.close(); });
+  certDialog.addEventListener('close', removeFrame);
+}
+
 /* ---------- Contact form: writes the message in the visitor's own email app ---------- */
 $('contactForm').addEventListener('submit', event => {
   event.preventDefault();
