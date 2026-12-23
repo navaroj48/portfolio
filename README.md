@@ -28,9 +28,9 @@ This portfolio showcases end-to-end projects spanning **Machine Learning, Comput
 | Project | Tech Stack | Highlights | Links |
 | :--- | :--- | :--- | :--- |
 | **NeuroInsight** | React, TypeScript, FastAPI, PyTorch, Grad-CAM, SHAP | Explainable Multimodal AI system for Alzheimer's disease progression (CN, MCI, AD) combining 3D MRI, FDG-PET scans, and six clinical biomarkers with 3D Grad-CAM overlays. Reached 95.65% precision on Alzheimer's detection across 80 held-out test subjects. | [Repo](https://github.com/navarojreddy48/NeuroInsight) |
-| **Cotton Leaf Disease Prediction** | Python, OpenCV, Scikit-learn, Flask | Computer vision system that identifies and classifies foliar disease in cotton crops to support early agricultural intervention. | [Repo](https://github.com/navarojreddy48/Cotton-Leaf-Disease-Prediction-with-OpenCV) · [Demo](https://cotton-leaf-disease-prediction-with.onrender.com/) |
-| **Hostel Connect** | React, Flask, MySQL, JWT, Agentic AI | Comprehensive operations platform featuring 5 role-based dashboards (Admin, Warden, Student, Security, Technician) with an agentic monitoring layer for automated alerts. | [Repo](https://github.com/navarojreddy48/automated_hostel_operations_platflorm_using_agentic_ai) · [Demo](https://hostelconnect.site/) |
-| **NeuroFleetX** | React, Java Spring Boot, MySQL, Vite | Team project (my role: frontend and database management). Microservices-driven urban fleet operations platform with vehicle tracking, predictive maintenance alerts, and driver/manager portals. | [Repo](https://github.com/navarojreddy48/NeuroFleetX) |
+| **Cotton Leaf Disease Prediction** | Python, OpenCV, Flask | Computer vision app that measures leaf damage from color and shape, and outlines signs of disease on the photo. | [Repo](https://github.com/navarojreddy48/CottoVision) · [Demo](https://cotton-leaf-disease-prediction-with.onrender.com/) |
+| **Hostel Connect** | React, Flask, MySQL, Agentic AI | Comprehensive operations platform featuring 5 role-based dashboards (Admin, Warden, Student, Security, Technician) with an agentic monitoring layer for automated alerts. | [Repo](https://github.com/navarojreddy48/HostelConnect) · [Demo](https://hostelconnect.site/) |
+| **NeuroFleetX** | React, Java Spring Boot, MySQL, Vite | Team project (my role: frontend and database management). Urban fleet operations platform with simulated vehicle tracking, traffic views and separate admin, manager, driver and customer portals. | [Repo](https://github.com/navarojreddy48/NeuroFleetX) |
 | **Restaurant Competitor Price Watcher** | React, Flask, MySQL, BeautifulSoup | Competitor menu scraping engine with scheduled data pipelines, pricing analytics, and automated price-drop notifications. | [Repo](https://github.com/navarojreddy48/PriceWatcher_AI) |
 
 ---
@@ -53,6 +53,8 @@ portfolio/
 ├── script.js                  # Navigation, filter logic, GitHub API integration
 ├── project.js                 # Screenshot popup for the case study pages
 ├── projects/                  # One case study page per project
+├── 404.html                   # Shown for addresses that do not exist
+├── robots.txt, sitemap.xml    # Help search engines find every page
 ├── Navaroj-Reddy-Resume.pdf   # Downloadable resume
 ├── README.md                  # Project documentation
 ├── QA_REPORT.md               # Accessibility & readability verification report

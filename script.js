@@ -19,10 +19,9 @@ matchMedia('(min-width: 1101px)').addEventListener('change', () => setMenu(false
 
 /* ---------- Sliding indicators (nav and project filter) ---------- */
 function moveTo(thumb, target) {
-  thumb.style.setProperty('--x', target.offsetLeft + 'px');
-  thumb.style.setProperty('--y', target.offsetTop + 'px');
-  thumb.style.setProperty('--w', target.offsetWidth + 'px');
-  thumb.style.setProperty('--h', target.offsetHeight + 'px');
+  /* Read everything first: writing in between makes the browser lay out the page again. */
+  const { offsetLeft: x, offsetTop: y, offsetWidth: w, offsetHeight: h } = target;
+  thumb.style.cssText = `--x: ${x}px; --y: ${y}px; --w: ${w}px; --h: ${h}px`;
 }
 const pill = document.querySelector('.nav-pill');
 const links = [...navLinks.querySelectorAll('a')];
@@ -42,9 +41,11 @@ if ('IntersectionObserver' in window) {
 }
 const thumb = document.querySelector('.segmented-thumb');
 const placeThumb = () => moveTo(thumb, document.querySelector('[data-filter].active'));
-placeThumb();
-addEventListener('resize', () => { placePill(); placeThumb(); });
-/* Indicators start in place; transitions switch on after the first frames. */
+addEventListener('resize', placePill);
+/* The observer reports sizes once the browser has laid out the page, so nothing forces an early layout.
+   Transitions switch on after the indicator is in place. */
+if ('ResizeObserver' in window) new ResizeObserver(placeThumb).observe(thumb.parentElement);
+else { placeThumb(); addEventListener('resize', placeThumb); }
 requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
 
 /* ---------- Project filter ---------- */
@@ -72,13 +73,11 @@ document.querySelectorAll('[data-filter]').forEach(button => {
 /* ---------- Reveals: only for blocks that start below the fold ---------- */
 if ('IntersectionObserver' in window && !reduceMotion.matches) {
   const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+    if (!entry.isIntersecting && entry.boundingClientRect.top > 0) { entry.target.classList.add('waiting'); return; }
     entry.target.classList.replace('waiting', 'arrived');
     reveal.unobserve(entry.target);
   }), { rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.section-heading, .project-card, .about-copy, .about-facts, .skills, .timeline-item, .cert, .link-list, .contact-copy, .contact-form').forEach(el => {
-    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('waiting'); reveal.observe(el); }
-  });
+  document.querySelectorAll('.section-heading, .project-card, .about-copy, .about-facts, .skills, .timeline-item, .cert, .link-list, .contact-copy, .contact-form').forEach(el => reveal.observe(el));
   document.querySelector('.hero-copy').classList.add('enter');
 }
 
@@ -115,14 +114,16 @@ function setRefraction(filterId, width, height, radius, bezel) {
   [filter, map].forEach(el => { el.setAttribute('x', 0); el.setAttribute('y', 0); el.setAttribute('width', width); el.setAttribute('height', height); });
   map.setAttribute('href', canvas.toDataURL());
 }
-/* Used in Chromium only. Other browsers keep the plain lens and blurred nav, and phones skip the nav effect to save work. */
+/* Used in Chromium only, and not on phones, to save work. Everyone else gets the plain lens and blurred nav.
+   Drawn when the browser is idle, so it never delays the page. */
+const whenIdle = window.requestIdleCallback ? task => requestIdleCallback(task, { timeout: 2000 }) : task => setTimeout(task, 200);
 const nav = $('nav');
-const canRefract = Boolean(navigator.userAgentData?.brands.some(b => b.brand === 'Chromium'));
-const canRefractBehind = canRefract && matchMedia('(hover: hover) and (min-width: 1101px)').matches;
-if (canRefractBehind && 'ResizeObserver' in window) new ResizeObserver(() => {
+const canRefract = Boolean(navigator.userAgentData?.brands.some(b => b.brand === 'Chromium')) && matchMedia('(hover: hover) and (min-width: 861px)').matches;
+const canRefractBehind = canRefract && matchMedia('(min-width: 1101px)').matches;
+if (canRefractBehind && 'ResizeObserver' in window) new ResizeObserver(() => whenIdle(() => {
   setRefraction('refract-nav', nav.offsetWidth, nav.offsetHeight, nav.offsetHeight / 2, 22);
   nav.classList.add('refracts');
-}).observe(nav);
+})).observe(nav);
 
 /* ---------- Hero lens ---------- */
 (() => {
@@ -153,7 +154,7 @@ if (canRefractBehind && 'ResizeObserver' in window) new ResizeObserver(() => {
   function measure() {
     size = stage.clientWidth; d = lens.offsetWidth;
     photo.style.setProperty('--iw', size * ZOOM + 'px');
-    if (canRefract) { setRefraction('refract-lens', d, d, d / 2, d * .14); view.classList.add('refracts'); }
+    if (canRefract) whenIdle(() => { setRefraction('refract-lens', d, d, d / 2, d * .14); view.classList.add('refracts'); });
     draw();
   }
   const follow = event => { const box = stage.getBoundingClientRect(); aim((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height); };
@@ -217,7 +218,7 @@ function countUp(el, to) {
   const tick = now => { const p = Math.min((now - start) / 900, 1); el.textContent = Math.round(to * p); if (p < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 }
-(async () => {
+async function loadGitHub() {
   const note = $('ghNote'), list = $('ghRepoList');
   try {
     const get = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -234,4 +235,9 @@ function countUp(el, to) {
     });
     note.textContent = 'Live data from the public GitHub API.';
   } catch { note.textContent = 'GitHub data could not be loaded right now. Visit the profile link above.'; }
-})();
+}
+/* Fetched only when the section is close to view. */
+if ('IntersectionObserver' in window) new IntersectionObserver((entries, observer) => {
+  if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); loadGitHub(); }
+}, { rootMargin: '600px 0px' }).observe($('github'));
+else loadGitHub();
