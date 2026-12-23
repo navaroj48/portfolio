@@ -15,7 +15,7 @@ menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('op
 navLinks.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
 document.addEventListener('click', event => { if (!event.target.closest('.nav')) setMenu(false); });
-matchMedia('(min-width: 861px)').addEventListener('change', () => setMenu(false));
+matchMedia('(min-width: 1101px)').addEventListener('change', () => setMenu(false));
 
 /* ---------- Sliding indicators (nav and project filter) ---------- */
 function moveTo(thumb, target) {
@@ -31,12 +31,10 @@ function placePill() {
   pill.classList.toggle('on', Boolean(active));
   if (active) moveTo(pill, active.parentElement);
 }
-/* Sections without their own link belong to Experience. */
-const navFor = { education: 'internships', certificates: 'internships', hackathons: 'internships', github: 'internships' };
 if ('IntersectionObserver' in window) {
   const spy = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;
-    const hash = '#' + (navFor[entry.target.id] || entry.target.id);
+    const hash = '#' + entry.target.id;
     links.forEach(link => link.getAttribute('href') === hash ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current'));
     placePill();
   }), { rootMargin: '-40% 0px -55% 0px' });
@@ -120,7 +118,7 @@ function setRefraction(filterId, width, height, radius, bezel) {
 /* Used in Chromium only. Other browsers keep the plain lens and blurred nav, and phones skip the nav effect to save work. */
 const nav = $('nav');
 const canRefract = Boolean(navigator.userAgentData?.brands.some(b => b.brand === 'Chromium'));
-const canRefractBehind = canRefract && matchMedia('(hover: hover) and (min-width: 861px)').matches;
+const canRefractBehind = canRefract && matchMedia('(hover: hover) and (min-width: 1101px)').matches;
 if (canRefractBehind && 'ResizeObserver' in window) new ResizeObserver(() => {
   setRefraction('refract-nav', nav.offsetWidth, nav.offsetHeight, nav.offsetHeight / 2, 22);
   nav.classList.add('refracts');
