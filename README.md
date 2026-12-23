@@ -51,6 +51,8 @@ portfolio/
 ├── index.html                 # Main portfolio HTML with semantic markup
 ├── styles.css                 # Responsive styling, design tokens & animations
 ├── script.js                  # Navigation, filter logic, GitHub API integration
+├── project.js                 # Screenshot popup for the case study pages
+├── projects/                  # One case study page per project
 ├── Navaroj-Reddy-Resume.pdf   # Downloadable resume
 ├── README.md                  # Project documentation
 ├── QA_REPORT.md               # Accessibility & readability verification report
@@ -60,7 +62,8 @@ portfolio/
         ├── certificates/      # Certificate images and badge
         ├── resume/            # Resume page image for the popup
         ├── hero/              # Before and marked leaf photos for the lens
-        ├── project-covers/    # Project screenshots
+        ├── project-covers/    # Main image for each project
+        ├── project-shots/     # Extra screenshots for the case studies
         └── project-logos/     # Vector logos for individual projects
 ```
 

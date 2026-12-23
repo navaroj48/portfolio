@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroFleetX case study | Navaroj Reddy</title>
+  <meta name="description" content="NeuroFleetX is a fleet management platform for city transport. Case study with architecture, workflow and tech stack." />
+  <link rel="icon" type="image/svg+xml" href="../src/assets/branding/pnr-mark.svg" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="canonical" href="https://navaroj.netlify.app/projects/neurofleetx.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://navaroj.netlify.app/projects/neurofleetx.html" />
+  <meta property="og:title" content="NeuroFleetX case study" />
+  <meta property="og:description" content="NeuroFleetX is a fleet management platform for city transport. Case study with architecture, workflow and tech stack." />
+  <meta property="og:image" content="https://navaroj.netlify.app/src/assets/project-covers/neurofleetx.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header class="site-header">
+    <nav class="nav glass" aria-label="Main navigation">
+      <a class="logo" href="../" aria-label="Pulasani Navaroj Reddy, home"><svg viewBox="4 4 100 32" width="78" height="25" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="round"><path d="M8 32V8h10a8 8 0 010 16H8"/><path d="M38 32V8M60 32V8"/><path class="logo-accent" d="M38 8l22 24"/><path d="M72 32V8h10a8 8 0 010 16H72"/><path class="logo-accent" d="M80 24l12 8"/></g><circle class="logo-dot" cx="100" cy="31" r="2.6"/></svg></a>
+      <a class="btn btn-quiet btn-small back-link" href="../#projects"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>All projects</a>
+    </nav>
+  </header>
+  <main id="main" class="case container" tabindex="-1">
+    <header class="case-hero">
+      <img class="proj-logo" src="../src/assets/project-logos/neurofleetx.svg" alt="" width="64" height="64">
+      <h1>NeuroFleetX</h1>
+      <p class="section-intro">AI-Driven Fleet Management for Urban Transportation</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/navarojreddy48/NeuroFleetX" target="_blank" rel="noreferrer" aria-label="GitHub repository, NeuroFleetX">GitHub repository<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      <dl class="case-facts"><div><dt>Date</dt><dd>Apr 2026</dd></div><div><dt>Type</dt><dd>Team project, full-stack</dd></div><div><dt>My role</dt><dd>Frontend and database management</dd></div><div><dt>Users</dt><dd>4 roles</dd></div></dl>
+      <a class="case-cover" href="../src/assets/project-covers/neurofleetx.webp" data-shot><img src="../src/assets/project-covers/neurofleetx.webp" alt="NeuroFleetX fleet manager dashboard showing sample fleet data" width="1280" height="711"></a>
+    </header>
+    <section class="case-section" aria-labelledby="overview">
+      <h2 id="overview">Overview</h2>
+      <div class="case-copy"><p>NeuroFleetX is a fleet management platform for city transport. It brings vehicles, drivers, trips, traffic and earnings into one system, with a separate workspace for admins, fleet managers, drivers and customers.</p><p>This was a team project. <strong>I worked on the frontend and database management.</strong></p><p>There was no real fleet to connect to, so the backend includes a simulator. Every two seconds it moves each vehicle, changes its speed and updates its battery or fuel level, which lets the live screens be built and tested. The dashboards pictured here show sample data.</p></div>
+    </section>
+    <section class="case-section" aria-labelledby="architecture">
+      <h2 id="architecture">Architecture</h2>
+      <div>
+        <p class="case-lead">A React frontend calls a Spring Boot API secured with JWT. The simulator feeds vehicle readings through the same service the API uses.</p>
+        <ol class="arch" aria-label="NeuroFleetX architecture, from top to bottom">
+          <li><p class="arch-label">Users</p><ul><li><b>Admin</b><span>Users, reports and settings</span></li><li><b>Fleet manager</b><span>Vehicles, routes and alerts</span></li><li><b>Driver</b><span>Trips and earnings</span></li><li><b>Customer</b><span>Trip planning and bookings</span></li></ul></li>
+          <li><p class="arch-label">Frontend</p><ul><li><b>React and Tailwind CSS</b><span>Role-based routes and dashboards</span></li><li><b>Leaflet</b><span>Maps and heatmaps</span></li><li><b>Recharts</b><span>Trip and usage charts</span></li></ul></li>
+          <li><p class="arch-label">Security</p><ul><li><b>Spring Security and JWT</b><span>Checks the token and role on each request</span></li></ul></li>
+          <li><p class="arch-label">Backend</p><ul><li><b>Spring Boot REST API</b><span>Vehicles, drivers, trips and traffic</span></li><li><b>Telemetry simulator</b><span>New readings every 2 seconds</span></li></ul></li>
+          <li><p class="arch-label">Data</p><ul><li><b>MySQL</b><span>16 tables, accessed through Spring Data JPA</span></li></ul></li>
+        </ol>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="workflow">
+      <h2 id="workflow">Workflow</h2>
+      <ol class="steps"><li><h3>Sign in</h3><p>The user signs in and receives a JWT that carries their identity.</p></li><li><h3>Open the right workspace</h3><p>The app sends each role to its own dashboard and blocks the others.</p></li><li><h3>Generate vehicle readings</h3><p>The simulator updates position, speed, and battery or fuel for every vehicle not in maintenance.</p></li><li><h3>Save the reading</h3><p>The backend stores the reading as history and updates the vehicle&rsquo;s latest state.</p></li><li><h3>Refresh the screen</h3><p>The fleet page asks for new data every two seconds, so vehicle cards stay current.</p></li><li><h3>Plan and respond</h3><p>Managers use the route map, traffic view and alerts to decide what to do next.</p></li></ol>
+    </section>
+    <section class="case-section" aria-labelledby="details">
+      <h2 id="details">Key details</h2>
+      <ul class="case-feats"><li><h3>Four workspaces</h3><p>Every role sees only the pages it needs.</p></li><li><h3>Map-based views</h3><p>Route and traffic pages are built on interactive maps of India.</p></li><li><h3>Realistic simulation</h3><p>Vehicles speed up, brake and turn within limits, and stop when they run out of charge or fuel.</p></li><li><h3>Structured data model</h3><p>Trips, bookings, payments, telemetry and maintenance each have their own tables.</p></li></ul>
+    </section>
+    <section class="case-section" aria-labelledby="stack">
+      <h2 id="stack">Tech stack</h2>
+      <dl class="case-stack"><div><dt>Frontend</dt><dd><ul class="chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Framer Motion</li></ul></dd></div><div><dt>Maps and charts</dt><dd><ul class="chips"><li>Leaflet</li><li>Recharts</li></ul></dd></div><div><dt>Backend</dt><dd><ul class="chips"><li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>Spring Data JPA</li></ul></dd></div><div><dt>Database</dt><dd><ul class="chips"><li>MySQL</li></ul></dd></div><div><dt>Authentication</dt><dd><ul class="chips"><li>JWT</li></ul></dd></div><div><dt>Build</dt><dd><ul class="chips"><li>Maven</li></ul></dd></div></dl>
+    </section>
+    <section class="case-section case-wide" aria-labelledby="screens">
+      <h2 id="screens">Screens</h2>
+      <div class="case-shots">
+          <figure><a href="../src/assets/project-shots/neurofleetx-route.webp" data-shot><img src="../src/assets/project-shots/neurofleetx-route.webp" alt="Route optimization page with the national fleet map." width="1440" height="900" loading="lazy"></a><figcaption>Route optimization page with the national fleet map.</figcaption></figure>
+          <figure><a href="../src/assets/project-shots/neurofleetx-traffic.webp" data-shot><img src="../src/assets/project-shots/neurofleetx-traffic.webp" alt="Traffic analytics with zone counts and congestion alerts. Sample data." width="1440" height="900" loading="lazy"></a><figcaption>Traffic analytics with zone counts and congestion alerts. Sample data.</figcaption></figure>
+          <figure><a href="../src/assets/project-shots/neurofleetx-alerts.webp" data-shot><img src="../src/assets/project-shots/neurofleetx-alerts.webp" alt="Fleet alerts sorted by severity. Sample data." width="1440" height="900" loading="lazy"></a><figcaption>Fleet alerts sorted by severity. Sample data.</figcaption></figure>
+      </div>
+    </section>
+    <section class="case-end glass" aria-labelledby="code">
+      <h2 id="code">See how it&rsquo;s built</h2>
+      <p>The full source code is on GitHub.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/navarojreddy48/NeuroFleetX" target="_blank" rel="noreferrer" aria-label="GitHub repository, NeuroFleetX">GitHub repository<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+    </section>
+    <a class="case-next" href="price-watcher.html"><span>Next project</span><b>Restaurant Competitor Price Watcher</b></a>
+  </main>
+  <footer class="footer"><div class="container"><p>&copy; Pulasani Navaroj Reddy &middot; Hand-built in Hyderabad</p></div></footer>
+  <dialog class="cert-dialog" id="shotDialog" aria-labelledby="shotTitle">
+    <div class="cert-panel glass">
+      <div class="cert-bar"><h2 id="shotTitle">NeuroFleetX</h2><button class="cert-close" id="shotClose" type="button" aria-label="Close"><span></span><span></span></button></div>
+      <div class="cert-frame" id="shotFrame"></div>
+    </div>
+  </dialog>
+  <script src="../project.js"></script>
+</body>
+</html>

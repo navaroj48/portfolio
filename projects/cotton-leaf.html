@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotton Leaf Disease Prediction with OpenCV case study | Navaroj Reddy</title>
+  <meta name="description" content="Leaf damage is easier to deal with when it is spotted early. Case study with architecture, workflow and tech stack." />
+  <link rel="icon" type="image/svg+xml" href="../src/assets/branding/pnr-mark.svg" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="canonical" href="https://navaroj.netlify.app/projects/cotton-leaf.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://navaroj.netlify.app/projects/cotton-leaf.html" />
+  <meta property="og:title" content="Cotton Leaf Disease Prediction with OpenCV case study" />
+  <meta property="og:description" content="Leaf damage is easier to deal with when it is spotted early. Case study with architecture, workflow and tech stack." />
+  <meta property="og:image" content="https://navaroj.netlify.app/src/assets/project-covers/cotton-leaf.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header class="site-header">
+    <nav class="nav glass" aria-label="Main navigation">
+      <a class="logo" href="../" aria-label="Pulasani Navaroj Reddy, home"><svg viewBox="4 4 100 32" width="78" height="25" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="round"><path d="M8 32V8h10a8 8 0 010 16H8"/><path d="M38 32V8M60 32V8"/><path class="logo-accent" d="M38 8l22 24"/><path d="M72 32V8h10a8 8 0 010 16H72"/><path class="logo-accent" d="M80 24l12 8"/></g><circle class="logo-dot" cx="100" cy="31" r="2.6"/></svg></a>
+      <a class="btn btn-quiet btn-small back-link" href="../#projects"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>All projects</a>
+    </nav>
+  </header>
+  <main id="main" class="case container" tabindex="-1">
+    <header class="case-hero">
+      <img class="proj-logo" src="../src/assets/project-logos/cotton-ai.svg" alt="" width="64" height="64">
+      <h1>Cotton Leaf Disease Prediction with OpenCV</h1>
+      <p class="section-intro">A first health check for a cotton leaf, from one photo</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="https://cotton-leaf-disease-prediction-with.onrender.com/" target="_blank" rel="noreferrer" aria-label="Live demo, Cotton Leaf Disease Prediction with OpenCV">Live demo<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn-quiet" href="https://github.com/navarojreddy48/Cotton-Leaf-Disease-Prediction-with-OpenCV" target="_blank" rel="noreferrer" aria-label="GitHub repository, Cotton Leaf Disease Prediction with OpenCV">GitHub repository<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      <dl class="case-facts"><div><dt>Date</dt><dd>May 2025</dd></div><div><dt>Type</dt><dd>Computer vision web app</dd></div><div><dt>Input</dt><dd>One leaf photo</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+      <a class="case-cover" href="../src/assets/project-covers/cotton-leaf.webp" data-shot><img src="../src/assets/project-covers/cotton-leaf.webp" alt="Cotton leaf app results: signs of disease found, with damaged areas outlined on the leaf photo" width="1280" height="1011"></a>
+    </header>
+    <section class="case-section" aria-labelledby="overview">
+      <h2 id="overview">Overview</h2>
+      <div class="case-copy"><p>Leaf damage is easier to deal with when it is spotted early. This app takes one photo of a cotton leaf and answers three questions: does it look healthy, how much of it is damaged, and where is the damage?</p><p>It works with classic image processing, not a trained neural network. OpenCV separates the leaf from the background, then measures its colors and shapes. Every result can be traced back to a number, such as the share of the leaf that has turned yellow.</p><p>The app marks the leaf as healthy or showing signs of disease. It does not name a specific disease, so it is a first check and not a confirmed diagnosis.</p></div>
+    </section>
+    <section class="case-section" aria-labelledby="architecture">
+      <h2 id="architecture">Architecture</h2>
+      <div>
+        <p class="case-lead">A small Flask app with one job. The photo passes through a chain of OpenCV steps and comes back with measurements and a marked copy.</p>
+        <ol class="arch" aria-label="Cotton Leaf Disease Prediction with OpenCV architecture, from top to bottom">
+          <li><p class="arch-label">Browser</p><ul><li><b>Upload page</b><span>Choose or drop a leaf photo</span></li></ul></li>
+          <li><p class="arch-label">Server</p><ul><li><b>Flask</b><span>Saves the photo and starts the analysis</span></li></ul></li>
+          <li><p class="arch-label">Leaf isolation</p><ul><li><b>HSV color space</b><span>Separates color from brightness</span></li><li><b>Green mask</b><span>Finds and cleans the leaf area</span></li><li><b>Largest contour</b><span>Picks out the leaf outline</span></li></ul></li>
+          <li><p class="arch-label">Damage checks</p><ul><li><b>Yellowing</b><span>Over 5% of the leaf</span></li><li><b>Brown spots</b><span>Over 2% of the leaf</span></li><li><b>Possible holes</b><span>Dark centres inside the leaf</span></li><li><b>Damaged area</b><span>Over 3% of the leaf</span></li></ul></li>
+          <li><p class="arch-label">Result</p><ul><li><b>Measurements</b><span>Healthy %, damaged % and spot count</span></li><li><b>Marked photo</b><span>Damage outlined in color</span></li></ul></li>
+        </ol>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="workflow">
+      <h2 id="workflow">Workflow</h2>
+      <ol class="steps"><li><h3>Upload</h3><p>The user picks a clear photo of a single leaf.</p></li><li><h3>Find the leaf</h3><p>The photo is converted to HSV, green areas are masked, and the largest shape is kept as the leaf.</p></li><li><h3>Measure healthy area</h3><p>Healthy green pixels are counted as a share of the leaf.</p></li><li><h3>Look for damage</h3><p>Yellowing, brown spots, possible insect holes and other damaged patches are measured. Specks below 0.2% of the leaf are ignored as noise.</p></li><li><h3>Decide</h3><p>If any measurement passes its limit, the leaf is marked as showing signs of disease, with the reasons listed.</p></li><li><h3>Show the result</h3><p>The original and marked photos appear side by side with the numbers.</p></li></ol>
+    </section>
+    <section class="case-section" aria-labelledby="details">
+      <h2 id="details">Key details</h2>
+      <ul class="case-feats"><li><h3>Reasons, not just a label</h3><p>Every check that fails is listed with its measurement.</p></li><li><h3>Color-coded outlines</h3><p>Green for the leaf edge, red for damage and blue for possible insect holes.</p></li><li><h3>Clear photo guidance</h3><p>The page explains how to take a photo that can be measured well.</p></li><li><h3>Helpful errors</h3><p>If no leaf is found, the app says so and asks for a clearer photo.</p></li></ul>
+    </section>
+    <section class="case-section" aria-labelledby="stack">
+      <h2 id="stack">Tech stack</h2>
+      <dl class="case-stack"><div><dt>Backend</dt><dd><ul class="chips"><li>Python</li><li>Flask</li><li>Gunicorn</li></ul></dd></div><div><dt>Computer vision</dt><dd><ul class="chips"><li>OpenCV</li><li>NumPy</li></ul></dd></div><div><dt>Frontend</dt><dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div><div><dt>Hosting</dt><dd><ul class="chips"><li>Render</li></ul></dd></div></dl>
+    </section>
+    <section class="case-section case-wide" aria-labelledby="screens">
+      <h2 id="screens">Before and after</h2>
+      <div class="case-shots">
+          <figure><a href="../src/assets/hero/leaf.webp" data-shot><img src="../src/assets/hero/leaf.webp" alt="The original leaf photo." width="960" height="960" loading="lazy"></a><figcaption>The original leaf photo.</figcaption></figure>
+          <figure><a href="../src/assets/hero/leaf-marked.webp" data-shot><img src="../src/assets/hero/leaf-marked.webp" alt="The same leaf after analysis, with the damage outlined." width="960" height="960" loading="lazy"></a><figcaption>The same leaf after analysis, with the damage outlined.</figcaption></figure>
+      </div>
+    </section>
+    <section class="case-end glass" aria-labelledby="code">
+      <h2 id="code">See how it&rsquo;s built</h2>
+      <p>The full source code is on GitHub.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/navarojreddy48/Cotton-Leaf-Disease-Prediction-with-OpenCV" target="_blank" rel="noreferrer" aria-label="GitHub repository, Cotton Leaf Disease Prediction with OpenCV">GitHub repository<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn-quiet" href="https://cotton-leaf-disease-prediction-with.onrender.com/" target="_blank" rel="noreferrer" aria-label="Live demo, Cotton Leaf Disease Prediction with OpenCV">Live demo<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+    </section>
+    <a class="case-next" href="neurofleetx.html"><span>Next project</span><b>NeuroFleetX</b></a>
+  </main>
+  <footer class="footer"><div class="container"><p>&copy; Pulasani Navaroj Reddy &middot; Hand-built in Hyderabad</p></div></footer>
+  <dialog class="cert-dialog" id="shotDialog" aria-labelledby="shotTitle">
+    <div class="cert-panel glass">
+      <div class="cert-bar"><h2 id="shotTitle">Cotton Leaf Disease Prediction with OpenCV</h2><button class="cert-close" id="shotClose" type="button" aria-label="Close"><span></span><span></span></button></div>
+      <div class="cert-frame" id="shotFrame"></div>
+    </div>
+  </dialog>
+  <script src="../project.js"></script>
+</body>
+</html>

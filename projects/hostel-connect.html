@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Connect case study | Navaroj Reddy</title>
+  <meta name="description" content="Hostel Connect moves the daily work of a student hostel into one place. Case study with architecture, workflow and tech stack." />
+  <link rel="icon" type="image/svg+xml" href="../src/assets/branding/pnr-mark.svg" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="canonical" href="https://navaroj.netlify.app/projects/hostel-connect.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://navaroj.netlify.app/projects/hostel-connect.html" />
+  <meta property="og:title" content="Hostel Connect case study" />
+  <meta property="og:description" content="Hostel Connect moves the daily work of a student hostel into one place. Case study with architecture, workflow and tech stack." />
+  <meta property="og:image" content="https://navaroj.netlify.app/src/assets/project-covers/hostel-connect.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header class="site-header">
+    <nav class="nav glass" aria-label="Main navigation">
+      <a class="logo" href="../" aria-label="Pulasani Navaroj Reddy, home"><svg viewBox="4 4 100 32" width="78" height="25" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="round"><path d="M8 32V8h10a8 8 0 010 16H8"/><path d="M38 32V8M60 32V8"/><path class="logo-accent" d="M38 8l22 24"/><path d="M72 32V8h10a8 8 0 010 16H72"/><path class="logo-accent" d="M80 24l12 8"/></g><circle class="logo-dot" cx="100" cy="31" r="2.6"/></svg></a>
+      <a class="btn btn-quiet btn-small back-link" href="../#projects"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>All projects</a>
+    </nav>
+  </header>
+  <main id="main" class="case container" tabindex="-1">
+    <header class="case-hero">
+      <img class="proj-logo" src="../src/assets/project-logos/hostelconnect.svg" alt="" width="64" height="64">
+      <h1>Hostel Connect</h1>
+      <p class="section-intro">Automated Hostel Operations Monitoring using Agentic AI</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="https://hostelconnect.site/" target="_blank" rel="noreferrer" aria-label="Live demo, Hostel Connect">Live demo<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn-quiet" href="https://github.com/navarojreddy48/automated_hostel_operations_platflorm_using_agentic_ai" target="_blank" rel="noreferrer" aria-label="GitHub repository, Hostel Connect">GitHub repository<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      <dl class="case-facts"><div><dt>Date</dt><dd>Apr 2026</dd></div><div><dt>Type</dt><dd>Full-stack platform with monitoring agents</dd></div><div><dt>Users</dt><dd>5 roles</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+      <a class="case-cover" href="../src/assets/project-covers/hostel-connect.webp" data-shot><img src="../src/assets/project-covers/hostel-connect.webp" alt="Hostel Connect home page with a live activity panel" width="1280" height="751"></a>
+    </header>
+    <section class="case-section" aria-labelledby="overview">
+      <h2 id="overview">Overview</h2>
+      <div class="case-copy"><p>Hostel Connect moves the daily work of a student hostel into one place: outpasses, leave, complaints, room allocation, mess menus, parcels, visitors and registrations.</p><p>Each of the five roles gets its own dashboard. A student raises a request, a warden decides on it, a technician or security guard acts on it, and an admin sees the whole picture.</p><p>What sets it apart is the monitoring layer. Four background agents check outpasses, leave, complaints and security records every minute, and raise an alert when something is late or unusual. They follow clear rules, so staff can always see why an alert appeared.</p></div>
+    </section>
+    <section class="case-section" aria-labelledby="architecture">
+      <h2 id="architecture">Architecture</h2>
+      <div>
+        <p class="case-lead">A React app talks to a Flask API backed by MySQL. The monitoring agents run beside the API and write their alerts to the same database.</p>
+        <ol class="arch" aria-label="Hostel Connect architecture, from top to bottom">
+          <li><p class="arch-label">Users</p><ul><li><b>Student</b></li><li><b>Warden</b></li><li><b>Admin</b></li><li><b>Technician</b></li><li><b>Security</b></li></ul></li>
+          <li><p class="arch-label">Frontend</p><ul><li><b>React and Vite</b><span>Separate routes and layout for each role</span></li></ul></li>
+          <li><p class="arch-label">Backend</p><ul><li><b>Flask REST API</b><span>Requests, approvals, role checks and audit log</span></li></ul></li>
+          <li><p class="arch-label">Monitoring agents</p><ul><li><b>Outpass</b><span>Late returns</span></li><li><b>Leave</b><span>Long waits and frequent leave</span></li><li><b>Complaint</b><span>Priority and delays</span></li><li><b>Security</b><span>Risk scores and incidents</span></li></ul></li>
+          <li><p class="arch-label">Data and messages</p><ul><li><b>MySQL</b><span>29 tables</span></li><li><b>Email</b><span>Parent OTP and overdue notices</span></li></ul></li>
+        </ol>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="workflow">
+      <h2 id="workflow">Workflow</h2>
+      <ol class="steps"><li><h3>Student requests an outpass</h3><p>They enter the reason, the destination and the expected return time.</p></li><li><h3>Parent confirms</h3><p>When confirmation is needed, a one-time code goes to the parent&rsquo;s email.</p></li><li><h3>Warden decides</h3><p>The request appears in the warden&rsquo;s queue to approve or reject.</p></li><li><h3>Security records the exit</h3><p>The guard logs the student leaving and returning at the gate.</p></li><li><h3>Agent watches the clock</h3><p>The outpass agent compares the return time with the current time, allowing a grace period.</p></li><li><h3>Alerts go out</h3><p>If the student is overdue, the student and parent are emailed and the case is marked with a risk level.</p></li></ol>
+    </section>
+    <section class="case-section" aria-labelledby="details">
+      <h2 id="details">Key details</h2>
+      <ul class="case-feats"><li><h3>Complaints that can&rsquo;t be forgotten</h3><p>Complaints are given a priority automatically, flagged if nobody is assigned in 2 hours, and escalated to the warden after 48.</p></li><li><h3>Leave patterns</h3><p>The leave agent flags requests that have waited over 6 hours and students with 5 or more requests in 30 days.</p></li><li><h3>Safer sign-in</h3><p>Passwords are stored hashed, and repeated failed logins lock the account for a few minutes.</p></li><li><h3>Audit log</h3><p>Sensitive actions are recorded so they can be reviewed later.</p></li></ul>
+    </section>
+    <section class="case-section" aria-labelledby="stack">
+      <h2 id="stack">Tech stack</h2>
+      <dl class="case-stack"><div><dt>Frontend</dt><dd><ul class="chips"><li>React</li><li>React Router</li><li>Axios</li><li>Vite</li></ul></dd></div><div><dt>Backend</dt><dd><ul class="chips"><li>Python</li><li>Flask</li></ul></dd></div><div><dt>Database</dt><dd><ul class="chips"><li>MySQL</li></ul></dd></div><div><dt>Monitoring</dt><dd><ul class="chips"><li>Rule-based Python agents on background threads</li></ul></dd></div><div><dt>Messaging</dt><dd><ul class="chips"><li>Email over SMTP</li></ul></dd></div></dl>
+    </section>
+    <section class="case-section case-wide" aria-labelledby="screens">
+      <h2 id="screens">Screens</h2>
+      <div class="case-shots">
+          <figure><a href="../src/assets/project-shots/hostel-features.webp" data-shot><img src="../src/assets/project-shots/hostel-features.webp" alt="The main modules and the three steps for a new student." width="1440" height="1049" loading="lazy"></a><figcaption>The main modules and the three steps for a new student.</figcaption></figure>
+          <figure><a href="../src/assets/project-shots/hostel-login.webp" data-shot><img src="../src/assets/project-shots/hostel-login.webp" alt="Sign-in, with separate paths for students and staff." width="1440" height="900" loading="lazy"></a><figcaption>Sign-in, with separate paths for students and staff.</figcaption></figure>
+          <figure><a href="../src/assets/project-shots/hostel-reg.webp" data-shot><img src="../src/assets/project-shots/hostel-reg.webp" alt="Student registration, split into four steps." width="1440" height="900" loading="lazy"></a><figcaption>Student registration, split into four steps.</figcaption></figure>
+      </div>
+    </section>
+    <section class="case-end glass" aria-labelledby="code">
+      <h2 id="code">See how it&rsquo;s built</h2>
+      <p>The full source code is on GitHub.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/navarojreddy48/automated_hostel_operations_platflorm_using_agentic_ai" target="_blank" rel="noreferrer" aria-label="GitHub repository, Hostel Connect">GitHub repository<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn-quiet" href="https://hostelconnect.site/" target="_blank" rel="noreferrer" aria-label="Live demo, Hostel Connect">Live demo<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+    </section>
+    <a class="case-next" href="cotton-leaf.html"><span>Next project</span><b>Cotton Leaf Disease Prediction with OpenCV</b></a>
+  </main>
+  <footer class="footer"><div class="container"><p>&copy; Pulasani Navaroj Reddy &middot; Hand-built in Hyderabad</p></div></footer>
+  <dialog class="cert-dialog" id="shotDialog" aria-labelledby="shotTitle">
+    <div class="cert-panel glass">
+      <div class="cert-bar"><h2 id="shotTitle">Hostel Connect</h2><button class="cert-close" id="shotClose" type="button" aria-label="Close"><span></span><span></span></button></div>
+      <div class="cert-frame" id="shotFrame"></div>
+    </div>
+  </dialog>
+  <script src="../project.js"></script>
+</body>
+</html>

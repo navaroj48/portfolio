@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Competitor Price Watcher case study | Navaroj Reddy</title>
+  <meta name="description" content="Restaurants often set prices without knowing what the place next door charges. Case study with architecture, workflow and tech stack." />
+  <link rel="icon" type="image/svg+xml" href="../src/assets/branding/pnr-mark.svg" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="canonical" href="https://navaroj.netlify.app/projects/price-watcher.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://navaroj.netlify.app/projects/price-watcher.html" />
+  <meta property="og:title" content="Restaurant Competitor Price Watcher case study" />
+  <meta property="og:description" content="Restaurants often set prices without knowing what the place next door charges. Case study with architecture, workflow and tech stack." />
+  <meta property="og:image" content="https://navaroj.netlify.app/src/assets/project-covers/price-watcher.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header class="site-header">
+    <nav class="nav glass" aria-label="Main navigation">
+      <a class="logo" href="../" aria-label="Pulasani Navaroj Reddy, home"><svg viewBox="4 4 100 32" width="78" height="25" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="round"><path d="M8 32V8h10a8 8 0 010 16H8"/><path d="M38 32V8M60 32V8"/><path class="logo-accent" d="M38 8l22 24"/><path d="M72 32V8h10a8 8 0 010 16H72"/><path class="logo-accent" d="M80 24l12 8"/></g><circle class="logo-dot" cx="100" cy="31" r="2.6"/></svg></a>
+      <a class="btn btn-quiet btn-small back-link" href="../#projects"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>All projects</a>
+    </nav>
+  </header>
+  <main id="main" class="case container" tabindex="-1">
+    <header class="case-hero">
+      <img class="proj-logo" src="../src/assets/project-logos/pricewatcher.svg" alt="" width="64" height="64">
+      <h1>Restaurant Competitor Price Watcher</h1>
+      <p class="section-intro">Competitor menu prices, tracked and compared</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/navarojreddy48/PriceWatcher_AI" target="_blank" rel="noreferrer" aria-label="GitHub repository, Restaurant Competitor Price Watcher">GitHub repository<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      <dl class="case-facts"><div><dt>Date</dt><dd>Feb 2026</dd></div><div><dt>Type</dt><dd>Full-stack web app</dd></div><div><dt>Users</dt><dd>Admin and staff</dd></div><div><dt>Data</dt><dd>Six mock competitor sites</dd></div></dl>
+      <a class="case-cover" href="../src/assets/project-covers/price-watcher.webp" data-shot><img src="../src/assets/project-covers/price-watcher.webp" alt="Price Watcher analytics page with price trend and dish comparison charts" width="1280" height="614"></a>
+    </header>
+    <section class="case-section" aria-labelledby="overview">
+      <h2 id="overview">Overview</h2>
+      <div class="case-copy"><p>Restaurants often set prices without knowing what the place next door charges. Price Watcher collects competitor menu prices on a schedule, compares them with your own, and points out the dishes worth a second look.</p><p>An admin sets up the restaurant, adds dishes and competitors, and creates staff accounts. Staff can follow prices and trends without changing the setup.</p><p>For development, the scheduled scraper reads six mock competitor menus that ship with the project. That made it possible to test price changes and alerts safely, without scraping real businesses.</p></div>
+    </section>
+    <section class="case-section" aria-labelledby="architecture">
+      <h2 id="architecture">Architecture</h2>
+      <div>
+        <p class="case-lead">A scheduler drives the data side while a React dashboard reads the results through a secured Flask API.</p>
+        <ol class="arch" aria-label="Restaurant Competitor Price Watcher architecture, from top to bottom">
+          <li><p class="arch-label">Sources</p><ul><li><b>Competitor menus</b><span>Six mock HTML pages</span></li></ul></li>
+          <li><p class="arch-label">Collection</p><ul><li><b>APScheduler</b><span>Runs every 5 minutes</span></li><li><b>BeautifulSoup scraper</b><span>Reads dish names and prices</span></li></ul></li>
+          <li><p class="arch-label">Storage</p><ul><li><b>MySQL</b><span>Dishes, competitors, price history, alerts and users</span></li></ul></li>
+          <li><p class="arch-label">Backend</p><ul><li><b>Flask REST API</b><span>JWT sign-in with admin and staff roles</span></li></ul></li>
+          <li><p class="arch-label">Frontend</p><ul><li><b>React dashboard</b><span>Price table, trends, alerts and suggestions</span></li></ul></li>
+        </ol>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="workflow">
+      <h2 id="workflow">Workflow</h2>
+      <ol class="steps"><li><h3>Set up</h3><p>The admin adds their dishes, their prices and the competitors to follow.</p></li><li><h3>Collect</h3><p>Every 5 minutes the scheduler scrapes each competitor menu. An admin can also start a scrape by hand.</p></li><li><h3>Match</h3><p>Scraped dishes are matched by name with the restaurant&rsquo;s own menu.</p></li><li><h3>Record</h3><p>New competitor prices are saved, and each one is added to the price history.</p></li><li><h3>Alert</h3><p>If a competitor price has dropped, an alert shows the old and new price.</p></li><li><h3>Suggest</h3><p>The dashboard compares prices and suggests a change when the gap is more than 2%.</p></li></ol>
+    </section>
+    <section class="case-section" aria-labelledby="details">
+      <h2 id="details">Key details</h2>
+      <ul class="case-feats"><li><h3>Price suggestions</h3><p>The three dishes furthest from the competitor price are listed, with the reason for each.</p></li><li><h3>Trend charts</h3><p>A 7-day view shows how your price and the competitor price have moved.</p></li><li><h3>Separate restaurants</h3><p>Each restaurant sees only its own dishes, competitors and alerts.</p></li><li><h3>Admin and staff roles</h3><p>Only admins can change competitors or manage staff.</p></li></ul>
+    </section>
+    <section class="case-section" aria-labelledby="stack">
+      <h2 id="stack">Tech stack</h2>
+      <dl class="case-stack"><div><dt>Frontend</dt><dd><ul class="chips"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Recharts</li><li>Axios</li></ul></dd></div><div><dt>Backend</dt><dd><ul class="chips"><li>Python</li><li>Flask</li><li>APScheduler</li></ul></dd></div><div><dt>Scraping</dt><dd><ul class="chips"><li>BeautifulSoup</li><li>Requests</li></ul></dd></div><div><dt>Database</dt><dd><ul class="chips"><li>MySQL</li></ul></dd></div><div><dt>Authentication</dt><dd><ul class="chips"><li>JWT</li></ul></dd></div></dl>
+    </section>
+    <section class="case-section case-wide" aria-labelledby="screens">
+      <h2 id="screens">Screens</h2>
+      <div class="case-shots">
+          <figure><a href="../src/assets/project-shots/price-dashboard.webp" data-shot><img src="../src/assets/project-shots/price-dashboard.webp" alt="Admin dashboard with the price comparison and 7-day trend." width="1440" height="694" loading="lazy"></a><figcaption>Admin dashboard with the price comparison and 7-day trend.</figcaption></figure>
+          <figure><a href="../src/assets/project-shots/price-competitors.webp" data-shot><img src="../src/assets/project-shots/price-competitors.webp" alt="Competitor list, where an admin can pause tracking or scrape on demand." width="1440" height="694" loading="lazy"></a><figcaption>Competitor list, where an admin can pause tracking or scrape on demand.</figcaption></figure>
+          <figure><a href="../src/assets/project-shots/price-staff.webp" data-shot><img src="../src/assets/project-shots/price-staff.webp" alt="The staff view of the same dashboard." width="1440" height="694" loading="lazy"></a><figcaption>The staff view of the same dashboard.</figcaption></figure>
+      </div>
+    </section>
+    <section class="case-end glass" aria-labelledby="code">
+      <h2 id="code">See how it&rsquo;s built</h2>
+      <p>The full source code is on GitHub.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/navarojreddy48/PriceWatcher_AI" target="_blank" rel="noreferrer" aria-label="GitHub repository, Restaurant Competitor Price Watcher">GitHub repository<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+    </section>
+    <a class="case-next" href="neuroinsight.html"><span>Next project</span><b>NeuroInsight</b></a>
+  </main>
+  <footer class="footer"><div class="container"><p>&copy; Pulasani Navaroj Reddy &middot; Hand-built in Hyderabad</p></div></footer>
+  <dialog class="cert-dialog" id="shotDialog" aria-labelledby="shotTitle">
+    <div class="cert-panel glass">
+      <div class="cert-bar"><h2 id="shotTitle">Restaurant Competitor Price Watcher</h2><button class="cert-close" id="shotClose" type="button" aria-label="Close"><span></span><span></span></button></div>
+      <div class="cert-frame" id="shotFrame"></div>
+    </div>
+  </dialog>
+  <script src="../project.js"></script>
+</body>
+</html>
