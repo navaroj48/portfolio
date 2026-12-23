@@ -56,13 +56,14 @@ portfolio/
 ├── 404.html                   # Shown for addresses that do not exist
 ├── robots.txt, sitemap.xml    # Help search engines find every page
 ├── Navaroj-Reddy-Resume.pdf   # Downloadable resume
+├── Navaroj-Reddy-Resume-with-Photo.pdf
 ├── README.md                  # Project documentation
 ├── QA_REPORT.md               # Accessibility & readability verification report
 └── src/
     └── assets/
         ├── branding/          # Custom SVG logos & monogram marks
         ├── certificates/      # Certificate images and badge
-        ├── resume/            # Resume page image for the popup
+        ├── resume/            # Resume page images for the popup
         ├── hero/              # Before and marked leaf photos for the lens
         ├── project-covers/    # Main image for each project
         ├── project-shots/     # Extra screenshots for the case studies

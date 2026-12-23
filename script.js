@@ -171,10 +171,16 @@ if (canRefractBehind && 'ResizeObserver' in window) new ResizeObserver(() => whe
 /* ---------- Certificate and resume popup ----------
    Each link points at the real file, so it still works without script.
    data-cert holds the image size and data-second an optional second page.
-   data-sheet names a template to show instead, with a button to download the file. */
+   data-sheet names a template to show instead, with a switch between versions and a button to download the one showing. */
 const certDialog = $('certDialog');
 if (certDialog.showModal) {
-  const certFrame = $('certFrame');
+  const certFrame = $('certFrame'), versions = [...$('certVersions').children];
+  const showVersion = button => {
+    versions.forEach(other => other.setAttribute('aria-pressed', other === button));
+    certFrame.replaceChildren($(button.dataset.version).content.cloneNode(true));
+    $('certDownload').href = button.dataset.file;
+  };
+  versions.forEach(button => button.addEventListener('click', () => showVersion(button)));
   document.querySelectorAll('[data-cert]').forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
@@ -182,7 +188,7 @@ if (certDialog.showModal) {
     const title = sheet ? 'Resume' : (link.closest('.cert')?.querySelector('h3') || link.querySelector('b')).textContent;
     const [width, height] = link.dataset.cert.split('x');
     const pages = [link.getAttribute('href'), link.dataset.second].filter(Boolean);
-    if (sheet) certFrame.replaceChildren(sheet.content.cloneNode(true));
+    if (sheet) showVersion(versions.find(button => button.dataset.version === link.dataset.sheet));
     else certFrame.replaceChildren(...pages.map((src, i) => {
       const image = new Image(width, height);
       image.alt = pages.length > 1 ? `${title}, page ${i + 1} of ${pages.length}` : title;
@@ -191,7 +197,7 @@ if (certDialog.showModal) {
     }));
     certFrame.tabIndex = sheet || pages.length > 1 ? 0 : -1;
     certDialog.classList.toggle('is-sheet', Boolean(sheet));
-    $('certDownload').hidden = !sheet;
+    $('certDownload').hidden = $('certVersions').hidden = !sheet;
     $('certTitle').textContent = title;
     certDialog.style.setProperty('--shape', width / height * (pages.length > 1 ? .85 : 1)); // Leaves the next page peeking in.
     certDialog.showModal();
