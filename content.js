@@ -122,7 +122,7 @@
     fill('projects', '.project-grid', data.projects.map((project, i) => projectCard(project, i === 0)));
     if (count) $('#projects h2').firstChild.textContent = `${NUMBERS[count] || count} ${count === 1 ? 'build' : 'builds'},`;
     text('[data-filter="all"] span', two(count));
-    fill('skills', '.skills', data.skill_groups.map(group => el('div', { class: 'skill-row' }, el('h3', {}, group.title), el('ul', { class: 'chips' }, group.items.map(item => el('li', {}, item))))));
+    fill('skills', '.skills', data.skill_groups.map(group => el('div', { class: 'skill-row glass' }, el('h3', {}, group.title), el('ul', { class: 'chips' }, group.items.map(item => el('li', {}, item))))));
     fill('internships', '.timeline', data.experiences.map(experience));
     fill('education', '.timeline', data.education.map(item => timelineItem(item.period, item.title, item.course && el('p', {}, item.course), null,
       item.score && el('p', { class: 'score' }, el('strong', {}, item.score), el('span', {}, item.score_label)))));
