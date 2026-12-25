@@ -83,7 +83,7 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
 
 /* ---------- Light that follows the pointer across a glass surface ---------- */
 if (matchMedia('(hover: hover)').matches) document.addEventListener('pointermove', event => {
-  const el = event.target.closest?.('.project-inner, .btn-glass, .cert, .skill-row, .about-facts > div');
+  const el = event.target.closest?.('.project-body, .btn-glass, .cert, .skill-row, .about-facts > div');
   if (!el) return;
   const box = el.getBoundingClientRect();
   el.style.setProperty('--mx', event.clientX - box.left + 'px');

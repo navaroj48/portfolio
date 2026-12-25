@@ -50,12 +50,12 @@
     const page = safe(project.page_url) || `${base}project.html?p=${encodeURIComponent(project.slug)}`;
     const cover = safe(project.cover_url);
     const small = /^src\/assets\/project-covers\/[\w-]+\.webp$/.test(project.cover_url) && project.cover_url.replace('.webp', '-720.webp');
-    const wide = lead ? '1136px' : '550px';
+    const wide = lead ? '1160px' : '766px';
     return el('article', { class: lead ? 'project-card neuro' : 'project-card', data: { category: project.categories.join(' ') } },
-      el('div', { class: 'project-inner glass' },
+      el('div', { class: 'project-inner' },
         el('a', { class: 'project-visual', href: page, tabindex: '-1', 'aria-hidden': 'true' },
-          cover && el('img', { src: cover, srcset: small && `${small} 720w, ${cover} 1280w`, sizes: small && `(max-width: ${lead ? 1160 : 860}px) calc(100vw - 60px), ${wide}`, alt: '', loading: 'lazy' })),
-        el('div', { class: 'project-body' },
+          cover && el('img', { src: cover, srcset: small && `${small} 720w, ${cover} 1280w`, sizes: small && `(max-width: ${lead ? 1160 : 860}px) calc(100vw - 40px), ${wide}`, alt: '', loading: 'lazy' })),
+        el('div', { class: 'project-body glass' },
           el('div', { class: 'project-head' },
             safe(project.logo_url) && el('img', { class: 'proj-logo', src: safe(project.logo_url), alt: '', width: 52, height: 52, loading: 'lazy' }),
             el('div', {}, el('h3', {}, el('a', { href: page }, project.title)), el('p', { class: 'meta' }, project.meta))),

@@ -114,7 +114,7 @@ main:focus { outline: none; }
 .glint i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--band); background: linear-gradient(90deg, transparent, #e6f7ff14 22%, #f2fbff3d 50%, #e6f7ff14 78%, transparent); }
 .btn > .glint i { background: linear-gradient(90deg, transparent, #ffffff80, transparent); }
 /* Behind the words where the panel allows it, so text stays crisp. */
-:is(.cert, .skill-row, .timeline-item, .about-facts > div, .gh-stats, .contact-form, .case-end) > .glint { z-index: -1; }
+:is(.project-body, .cert, .skill-row, .timeline-item, .about-facts > div, .gh-stats, .contact-form, .case-end) > .glint { z-index: -1; }
 .timeline-item > .glint { left: calc(var(--rail) + 32px); border-radius: var(--r-s); }
 .link-list a, .gh-repos a, .case-cover, .case-shots a { position: relative; }
 .case-cover, .case-shots a { border-radius: var(--r-m); }
@@ -197,28 +197,33 @@ main:focus { outline: none; }
 
 /* ---------- 6 Projects ---------- */
 .project-filters { margin: 36px 0 24px; }
-.project-grid { display: flex; flex-wrap: wrap; gap: var(--gap); }
-/* Cards share a row in pairs and fill it when a filter leaves one alone. */
-.project-card { container-type: inline-size; min-width: 0; flex: 1 1 calc(50% - var(--gap)); }
-.neuro { flex-basis: 100%; }
-.project-inner { display: flex; flex-direction: column; height: 100%; padding: 12px; border-radius: var(--r-l); }
-.project-visual { position: relative; display: block; flex: none; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-m); box-shadow: 0 1px 2px #0000001a, 0 10px 24px -14px #00000059; }
+.project-grid { display: grid; gap: clamp(56px, 7vw, 96px); }
+/* A large screenshot with a pane of glass resting on its edge. The first project gets the full width; the rest swap sides. */
+.project-card { min-width: 0; }
+.project-inner { position: relative; display: flex; align-items: center; }
+.project-visual { position: relative; display: block; flex: none; width: 66%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-l); box-shadow: 0 0 0 1px var(--line), var(--lift-shadow); }
 .project-visual img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform 1s var(--ease); }
-.project-body { display: flex; flex-direction: column; flex: 1; gap: 20px; padding: 22px 12px 10px; }
-.project-head { display: flex; align-items: center; gap: 14px; }
+.project-body { --glass-tint: #0a2536d1; display: grid; gap: 24px; flex: 1; min-width: 0; margin-left: -5%; padding: 34px 32px; border-radius: var(--r-l); }
+.project-head { display: grid; gap: 18px; }
+.project-head h3 { font-size: clamp(1.625rem, 2.5vw, 2.125rem); line-height: 1.12; letter-spacing: -.028em; font-weight: 650; }
+.project-head .meta { margin-top: 8px; }
 .proj-logo { flex: none; width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 1px 2px #0003, 0 6px 14px -6px #0006; }
-.project-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-@container (min-width: 820px) {
-  .project-visual { aspect-ratio: 16 / 7; }
-  .project-body { flex-direction: row; align-items: center; justify-content: space-between; }
-  .project-links { margin: 0; }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (min-width: 861px) {
+  .project-body.glass::before { -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); }
+  .project-card:nth-child(odd of :not([hidden])):not(.neuro) .project-inner { flex-direction: row-reverse; }
+  .project-card:nth-child(odd of :not([hidden])):not(.neuro) .project-body { margin: 0 -5% 0 0; }
+  .neuro .project-inner { display: block; }
+  .neuro .project-visual { width: 100%; aspect-ratio: 16 / 7; }
+  .neuro .project-body { display: flex; align-items: center; justify-content: space-between; width: min(760px, 78%); margin: -56px auto 0; padding: 24px 28px; }
+  .neuro .project-head { display: flex; align-items: center; }
 }
 @media (hover: hover) {
-  .project-inner, .cert, .skill-row, .about-facts > div { transition: transform .6s var(--ease), --glow var(--quick); }
+  .project-body, .cert, .skill-row, .about-facts > div { transition: transform .6s var(--ease), --glow var(--quick); }
   .cert:hover, .skill-row:hover, .about-facts > div:hover { --glow: 1; transform: translateY(-3px); }
-  .project-inner::before { transition: box-shadow var(--quick); }
-  .project-inner:hover { --glow: 1; transform: translateY(-4px); }
-  .project-inner:hover::before { box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-depth), var(--lift-shadow); }
+  .project-body::before { transition: box-shadow var(--quick); }
+  .project-body:hover { --glow: 1; transform: translateY(-4px); }
+  .project-body:hover::before { box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-depth), var(--lift-shadow); }
   .project-inner:hover .project-visual img { transform: scale(1.02); }
   .project-head h3 a:hover { color: var(--accent); }
 }
@@ -410,7 +415,13 @@ html:has(.cert-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 @media (max-width: 860px) {
   .hero, #about, .contact { grid-template-columns: minmax(0, 1fr); }
   .hero-lens { width: 100%; max-width: 520px; margin-inline: auto; }
-  .project-card { flex-basis: 100%; }
+  .project-grid { gap: 44px; }
+  .project-inner { display: block; }
+  .project-visual { width: 100%; }
+  .project-body { --glass-tint: #0a2536f0; width: calc(100% - 28px); margin: -34px auto 0; padding: 22px 20px; gap: 18px; }
+  .project-head { display: flex; align-items: center; gap: 14px; }
+  .project-head h3 { font-size: 1.375rem; }
+  .project-head .meta { margin-top: 3px; }
   .case-section { grid-template-columns: minmax(0, 1fr); }
   .case-facts { grid-template-columns: 1fr 1fr; }
 }
@@ -422,8 +433,6 @@ html:has(.cert-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .hero-actions .btn { flex: 1 1 auto; }
   .segmented { width: 100%; }
   .segmented button { flex: 1 1 auto; padding: 0 8px; font-size: var(--t-label); }
-  .project-inner { padding: 10px; }
-  .project-body { padding: 18px 8px 8px; }
   .project-links .btn { flex: 1 1 auto; }
   .case-feats, .case-shots, .case-stack > div { grid-template-columns: minmax(0, 1fr); }
   .about-facts { gap: 10px; }
