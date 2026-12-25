@@ -7,7 +7,7 @@
   <meta name="description" content="Portfolio of Pulasani Navaroj Reddy - Computer Science (AIML) student, projects, skills, internships, certificates, and hackathons." />
   <link rel="icon" type="image/svg+xml" href="src/assets/branding/pnr-mark.svg" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#041215" />
+  <meta name="theme-color" content="#03101a" />
   <link rel="canonical" href="https://navaroj.netlify.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://navaroj.netlify.app/" />
@@ -269,9 +269,11 @@
         <div class="contact-socials"><a class="btn btn-quiet" href="https://github.com/navarojreddy48" target="_blank" rel="noreferrer">GitHub<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn-quiet" href="https://www.linkedin.com/in/navarojreddy48" target="_blank" rel="noreferrer">LinkedIn<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
       </div>
       <form class="contact-form glass" id="contactForm">
-        <label for="cName">Your name</label><input id="cName" name="name" type="text" autocomplete="name" required>
-        <label for="cSubject">Subject</label><input id="cSubject" name="subject" type="text" required>
-        <label for="cMessage">Message</label><textarea id="cMessage" name="message" rows="5" required></textarea>
+        <label for="cName">Your name</label><input id="cName" name="name" type="text" autocomplete="name" maxlength="100" required>
+        <div id="replyField" hidden><label for="cEmail">Your email</label><input id="cEmail" name="email" type="email" autocomplete="email" maxlength="200" required disabled></div>
+        <div class="trap" aria-hidden="true"><label for="cWebsite">Website</label><input id="cWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <label for="cSubject">Subject</label><input id="cSubject" name="subject" type="text" maxlength="200" required>
+        <label for="cMessage">Message</label><textarea id="cMessage" name="message" rows="5" maxlength="5000" required></textarea>
         <button class="btn btn-primary" type="submit">Write the email</button>
         <p class="form-note" id="formNote" role="status">This opens your email app with the message filled in, so you can check it before sending.</p>
       </form>
@@ -324,6 +326,8 @@
     </div>
   </dialog>
 
+  <script src="site-config.js"></script>
   <script src="script.js"></script>
+  <script src="content.js"></script>
 </body>
 </html>

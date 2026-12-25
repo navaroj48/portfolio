@@ -103,3 +103,7 @@ npx serve .
 - **GitHub:** [github.com/navarojreddy48](https://github.com/navarojreddy48)
 
 </details>
+
+## Database and admin page
+
+Optional. See [supabase/README.md](supabase/README.md).

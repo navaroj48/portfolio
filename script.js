@@ -82,13 +82,13 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
 }
 
 /* ---------- Light that follows the pointer across a glass surface ---------- */
-if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.project-inner, .btn-glass, .cert, .about-facts > div').forEach(el => {
-  el.addEventListener('pointermove', event => {
-    const box = el.getBoundingClientRect();
-    el.style.setProperty('--mx', event.clientX - box.left + 'px');
-    el.style.setProperty('--my', event.clientY - box.top + 'px');
-  });
-});
+if (matchMedia('(hover: hover)').matches) document.addEventListener('pointermove', event => {
+  const el = event.target.closest?.('.project-inner, .btn-glass, .cert, .about-facts > div');
+  if (!el) return;
+  const box = el.getBoundingClientRect();
+  el.style.setProperty('--mx', event.clientX - box.left + 'px');
+  el.style.setProperty('--my', event.clientY - box.top + 'px');
+}, { passive: true });
 
 /* ---------- Refraction ----------
    Draws a displacement map for a rounded shape: neutral in the middle, bending
@@ -181,16 +181,21 @@ if (certDialog.showModal) {
     $('certDownload').href = button.dataset.file;
   };
   versions.forEach(button => button.addEventListener('click', () => showVersion(button)));
-  document.querySelectorAll('[data-cert]').forEach(link => link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  /* Listens on the page, so links added later by content.js work too. */
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-cert]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     const sheet = link.dataset.sheet && $(link.dataset.sheet);
-    const title = sheet ? 'Resume' : (link.closest('.cert')?.querySelector('h3') || link.querySelector('b')).textContent;
-    const [width, height] = link.dataset.cert.split('x');
+    const title = sheet ? 'Resume' : link.dataset.title || (link.closest('.cert')?.querySelector('h3') || link.querySelector('b') || link).textContent;
+    const known = link.dataset.cert !== 'auto';
+    const [width, height] = known ? link.dataset.cert.split('x') : [];
+    const shape = (w, h) => certDialog.style.setProperty('--shape', w / h * (pages.length > 1 ? .85 : 1)); // Leaves the next page peeking in.
     const pages = [link.getAttribute('href'), link.dataset.second].filter(Boolean);
     if (sheet) showVersion(versions.find(button => button.dataset.version === link.dataset.sheet));
     else certFrame.replaceChildren(...pages.map((src, i) => {
-      const image = new Image(width, height);
+      const image = known ? new Image(width, height) : new Image();
+      if (!known && i === 0) image.onload = () => shape(image.naturalWidth, image.naturalHeight);
       image.alt = pages.length > 1 ? `${title}, page ${i + 1} of ${pages.length}` : title;
       image.src = src;
       return image;
@@ -199,22 +204,52 @@ if (certDialog.showModal) {
     certDialog.classList.toggle('is-sheet', Boolean(sheet));
     $('certDownload').hidden = $('certVersions').hidden = !sheet;
     $('certTitle').textContent = title;
-    certDialog.style.setProperty('--shape', width / height * (pages.length > 1 ? .85 : 1)); // Leaves the next page peeking in.
+    if (known) shape(width, height); else certDialog.style.removeProperty('--shape');
     certDialog.showModal();
     certFrame.scrollTop = 0;
-  }));
+  });
   $('certClose').addEventListener('click', () => certDialog.close());
   /* The panel fills the dialog, so a click on the dialog itself is a click outside. */
   certDialog.addEventListener('click', event => { if (event.target === certDialog) certDialog.close(); });
 }
 
-/* ---------- Contact form: writes the message in the visitor's own email app ---------- */
-$('contactForm').addEventListener('submit', event => {
-  event.preventDefault();
-  const { name, subject, message } = Object.fromEntries(new FormData(event.target));
+/* ---------- Contact form ----------
+   With a database the message is saved for the admin page. Without one, or if sending fails, it is written in the visitor's own email app. */
+const siteDb = window.SITE_DB?.url && window.SITE_DB.key ? window.SITE_DB : null;
+const contactForm = $('contactForm'), formNote = $('formNote');
+const myEmail = () => document.querySelector('.contact-email').textContent;
+function writeEmail({ name, subject, message }) {
   const body = `${message}\n\n${name}`;
-  location.href = `mailto:navarojreddy48@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  $('formNote').textContent = 'Your email app should now be open with the message. If nothing opened, write to navarojreddy48@gmail.com.';
+  location.href = `mailto:${myEmail()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+if (siteDb) {
+  $('replyField').hidden = false;
+  $('cEmail').disabled = false;
+  contactForm.querySelector('[type="submit"]').textContent = 'Send message';
+  formNote.textContent = 'Your email is only used to reply to you.';
+}
+contactForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const { website, ...fields } = Object.fromEntries(new FormData(contactForm));
+  if (!siteDb) {
+    writeEmail(fields);
+    formNote.textContent = `Your email app should now be open with the message. If nothing opened, write to ${myEmail()}.`;
+    return;
+  }
+  const send = contactForm.querySelector('[type="submit"]');
+  send.disabled = true;
+  formNote.textContent = 'Sending...';
+  try {
+    /* People never see the website field, so only bots fill it in. */
+    if (!website) {
+      const response = await fetch(`${siteDb.url}/rest/v1/messages`, { method: 'POST', headers: { apikey: siteDb.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(fields), signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error(response.status);
+    }
+    contactForm.reset();
+    formNote.textContent = 'Thank you. Your message was sent.';
+  } catch {
+    formNote.textContent = `The message could not be sent, and it is still here. You can also write to ${myEmail()}.`;
+  } finally { send.disabled = false; }
 });
 
 /* ---------- Live GitHub data ---------- */
