@@ -1,4 +1,4 @@
-/* Decoration shared by every page: bubbles rising behind the glass, a line of light across glass on hover,
+/* Decoration shared by every page: bubbles rising behind the glass, a band of light across glass on hover,
    and a ripple where a button is pressed.
    The movement is CSS transforms only, so it stays off the main thread. */
 (() => {
@@ -40,25 +40,36 @@
     foot.append(button);
   }
 
-  /* The line starts at the side the pointer came in from and leaves at the other. */
+  /* One band per element. It is created on entry, and removed once it has glided back out. */
   const GLASS = '.btn, .nav, .project-inner, .cert, .skill-row, .about-facts > div, .timeline-item, .link-list a, .gh-stats, .gh-repos a, .contact-form, .arch > li, .case-cover, .case-shots a, .case-end';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  document.addEventListener('pointerover', event => {
-    if (event.pointerType !== 'mouse' || calm.matches) return;
-    for (let el = event.target.closest(GLASS); el; el = el.parentElement.closest(GLASS)) {
-      if (el.contains(event.relatedTarget) || el.querySelector(':scope > .glint')) continue;
-      const line = document.createElement('span');
-      line.className = 'glint';
-      line.setAttribute('aria-hidden', 'true');
-      el.prepend(line);
-      const { left, width, height } = line.getBoundingClientRect();
-      const edge = 70 + height * .15; // Room for the slant, so the line starts and ends out of sight.
-      const across = [-edge, width + edge];
-      if (event.clientX > left + width / 2) across.reverse();
-      line.style.cssText = `--from:${across[0]}px;--to:${across[1]}px;--gt:${Math.min(1500, 700 + width * .7)}ms`;
-      line.addEventListener('animationend', () => line.remove());
-    }
-  });
+  const glides = new WeakMap();
+  /* Every glass element the pointer crossed the edge of, including the ones around it. */
+  function crossed(event, act) {
+    if (event.pointerType !== 'mouse' || !event.target.closest) return;
+    for (let el = event.target.closest(GLASS); el; el = el.parentElement.closest(GLASS)) if (!el.contains(event.relatedTarget)) act(el);
+  }
+  document.addEventListener('pointerover', event => crossed(event, el => {
+    if (calm.matches) return;
+    const running = glides.get(el);
+    if (running) { if (running.playbackRate < 0) running.reverse(); return; }
+    const light = document.createElement('span'), band = document.createElement('i');
+    light.className = 'glint';
+    light.setAttribute('aria-hidden', 'true');
+    light.append(band);
+    el.prepend(light);
+    const { offsetWidth: width, offsetHeight: height } = light;
+    const wide = Math.max(90, width * .6), slant = height * .2; // The slant needs extra room to start and end out of sight.
+    light.style.setProperty('--band', `${wide}px`);
+    const at = x => ({ transform: `translateX(${x}px) skewX(-20deg)` });
+    const glide = band.animate([at(-wide - slant), at(width + slant)], { duration: 1100, easing: 'cubic-bezier(.3, .3, .2, 1)', fill: 'both' });
+    glides.set(el, glide);
+    glide.onfinish = () => { if (glide.playbackRate < 0) { light.remove(); glides.delete(el); } };
+  }));
+  document.addEventListener('pointerout', event => crossed(event, el => {
+    const glide = glides.get(el);
+    if (glide && glide.playbackRate > 0) glide.reverse();
+  }));
 
   document.addEventListener('pointerdown', event => {
     const button = event.target.closest('.btn');

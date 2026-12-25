@@ -109,10 +109,12 @@ main:focus { outline: none; }
 .btn-primary { color: var(--on-aqua); font-weight: 650; background: radial-gradient(70% 60% at 50% 108%, #d0f5ff99, transparent), linear-gradient(180deg, var(--aqua-top), var(--aqua) 50%, var(--aqua-low)); box-shadow: inset 0 1px 0 #ffffffb3, inset 0 0 0 1px #ffffff2e, 0 1px 2px #000f1a66, 0 10px 24px -10px #3cc5f599; }
 .btn-quiet { background: linear-gradient(180deg, #d9f5ff24, transparent 55%), var(--fill); box-shadow: inset 0 0 0 1px var(--glass-rim-low), inset 0 1px 0 #ffffff2e; }
 .btn { position: relative; }
-/* A thin line of light that glides across a glass surface when the pointer enters it (water.js). */
-.glint { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: inherit; pointer-events: none; }
-.glint::before { content: ''; position: absolute; top: 0; bottom: 0; left: -70px; width: 140px; background: linear-gradient(90deg, transparent, #d9f5ff0f 22%, #d9f5ff38 47%, #ffffffb3 49.4%, #ffffffb3 50.6%, #d9f5ff38 53%, #d9f5ff0f 78%, transparent); animation: glint var(--gt) cubic-bezier(.4, .1, .3, 1) both; }
-@keyframes glint { from { transform: translateX(var(--from)) skewX(-16deg); opacity: 0; } 18%, 78% { opacity: 1; } to { transform: translateX(var(--to)) skewX(-16deg); opacity: 0; } }
+/* A soft, wide band of light that glides across a glass surface when the pointer enters, and back when it leaves (water.js). */
+.glint { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.glint i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--band); background: linear-gradient(90deg, transparent, #e6f7ff14 22%, #f2fbff3d 50%, #e6f7ff14 78%, transparent); }
+.btn > .glint i { background: linear-gradient(90deg, transparent, #ffffff80, transparent); }
+/* Behind the words where the panel allows it, so text stays crisp. */
+:is(.cert, .skill-row, .timeline-item, .about-facts > div, .gh-stats, .contact-form, .case-end) > .glint { z-index: -1; }
 .timeline-item > .glint { left: calc(var(--rail) + 32px); border-radius: var(--r-s); }
 .link-list a, .gh-repos a, .case-cover, .case-shots a { position: relative; }
 .case-cover, .case-shots a { border-radius: var(--r-m); }
@@ -289,7 +291,7 @@ main:focus { outline: none; }
 .timeline::before { content: ''; position: absolute; left: var(--rail); top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: var(--line); }
 .timeline-item { position: relative; isolation: isolate; display: grid; grid-template-columns: calc(var(--rail) - 32px) 1fr auto; gap: 8px 92px; padding: 28px 32px 28px 0; }
 .timeline-item + .timeline-item { margin-top: var(--gap); }
-.timeline-item::after { content: ''; position: absolute; z-index: -1; inset: 0 0 0 calc(var(--rail) + 32px); border-radius: var(--r-s);
+.timeline-item::after { content: ''; position: absolute; z-index: -2; inset: 0 0 0 calc(var(--rail) + 32px); border-radius: var(--r-s);
   background: linear-gradient(180deg, var(--glass-sheen), transparent 46%), var(--glass-tint);
   box-shadow: inset 0 0 0 1px var(--glass-rim-low), var(--glass-depth), var(--glass-shadow); }
 .timeline-item::before { content: ''; position: absolute; left: calc(var(--rail) - 6px); top: 34px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #e6f9ff, var(--aqua) 58%, var(--aqua-low)); box-shadow: 0 0 0 5px #092b40, 0 2px 5px #000f1a80; }
