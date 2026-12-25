@@ -65,7 +65,7 @@
             button('GitHub', safe(project.github_url), 'btn-quiet', project.title)))));
   }
 
-  const timelineItem = (period, title, under, extra, score) => el('li', { class: 'timeline-item' },
+  const timelineItem = (period, title, under, extra, score) => el('li', { class: 'timeline-item glass' },
     el('p', { class: 'meta' }, period),
     el('div', {}, el('h3', {}, title), under, extra),
     score);
@@ -88,7 +88,7 @@
   function eventRow(item) {
     const inside = [el('b', {}, item.title), el('span', {}, item.description)];
     const image = safe(item.image_url);
-    return el('li', {}, image ? el('a', { 'data-cert': 'auto', href: image }, inside, icon()) : el('div', {}, inside));
+    return el('li', {}, image ? el('a', { class: 'glass', 'data-cert': 'auto', href: image }, inside, icon()) : el('div', { class: 'glass' }, inside));
   }
 
   /* An emptied list hides its section and the links to it. */

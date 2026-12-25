@@ -41,7 +41,7 @@
   }
 
   /* One band per element. It is created on entry, and removed once it has glided back out. */
-  const GLASS = '.btn, .nav, .project-body, .cert, .skill-row, .about-facts > div, .timeline-item, .link-list a, .gh-stats, .gh-repos a, .contact-form, .arch > li, .case-cover, .case-shots a, .case-end';
+  const GLASS = '.btn, .nav, .project-body, .cert, .skill-row, .about-facts > div, .timeline-item, .link-list .glass, .gh-stats, .gh-repos a, .contact-form, .arch > li, .case-cover, .case-shots a, .case-end';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const glides = new WeakMap();
   /* Every glass element the pointer crossed the edge of, including the ones around it. */

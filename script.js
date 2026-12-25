@@ -70,11 +70,27 @@ document.querySelectorAll('[data-filter]').forEach(button => {
   });
 });
 
+/* Counts up to the number already in the page, keeping its shape: 06, 8.86, 2027. */
+function countFact(node) {
+  const final = node.textContent, goal = Number(final);
+  if (!goal) return;
+  const places = (final.split('.')[1] || '').length, start = performance.now();
+  let shown = final;
+  requestAnimationFrame(function step(now) {
+    if (node.textContent !== shown) return; // The database has just filled in a newer number.
+    const t = Math.min(1, Math.max(0, now - start) / 1300);
+    shown = t === 1 ? final : (goal * (1 - (1 - t) ** 4)).toFixed(places).padStart(final.length, '0');
+    node.textContent = shown;
+    if (t < 1) requestAnimationFrame(step);
+  });
+}
+
 /* ---------- Reveals: only for blocks that start below the fold ---------- */
 if ('IntersectionObserver' in window && !reduceMotion.matches) {
   const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting && entry.boundingClientRect.top > 0) { entry.target.classList.add('waiting'); return; }
     entry.target.classList.replace('waiting', 'arrived');
+    if (entry.target.matches('.about-facts')) entry.target.querySelectorAll('strong').forEach(countFact);
     reveal.unobserve(entry.target);
   }), { rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.section-heading, .project-card, .about-copy, .about-facts, .skills, .timeline-item, .cert, .link-list, .contact-copy, .contact-form').forEach(el => reveal.observe(el));
@@ -83,7 +99,7 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
 
 /* ---------- Light that follows the pointer across a glass surface ---------- */
 if (matchMedia('(hover: hover)').matches) document.addEventListener('pointermove', event => {
-  const el = event.target.closest?.('.project-body, .btn-glass, .cert, .skill-row, .about-facts > div');
+  const el = event.target.closest?.('.project-body, .btn-glass, .cert, .skill-row, .timeline-item, .link-list .glass, .gh-repos a, .about-facts > div');
   if (!el) return;
   const box = el.getBoundingClientRect();
   el.style.setProperty('--mx', event.clientX - box.left + 'px');
@@ -270,7 +286,7 @@ async function loadGitHub() {
     countUp($('ghRepos'), user.public_repos); countUp($('ghFollowers'), user.followers);
     repos.forEach(repo => {
       const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('small');
-      a.href = repo.html_url; a.target = '_blank'; a.rel = 'noreferrer'; b.textContent = repo.name;
+      a.className = 'glass'; a.href = repo.html_url; a.target = '_blank'; a.rel = 'noreferrer'; b.textContent = repo.name;
       s.textContent = [repo.language, repo.stargazers_count ? repo.stargazers_count + ' stars' : ''].filter(Boolean).join(' \u00b7 ') || 'Public repository';
       a.append(b, s); li.append(a); list.append(li);
     });
