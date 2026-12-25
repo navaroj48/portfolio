@@ -1,4 +1,5 @@
-/* Decoration shared by every page: bubbles rising behind the glass, and a ripple where a button is pressed.
+/* Decoration shared by every page: bubbles rising behind the glass, a line of light across glass on hover,
+   and a ripple where a button is pressed.
    The movement is CSS transforms only, so it stays off the main thread. */
 (() => {
   const small = matchMedia('(max-width: 640px)').matches;
@@ -38,6 +39,26 @@
     });
     foot.append(button);
   }
+
+  /* The line starts at the side the pointer came in from and leaves at the other. */
+  const GLASS = '.btn, .nav, .project-inner, .cert, .skill-row, .about-facts > div, .timeline-item, .link-list a, .gh-stats, .gh-repos a, .contact-form, .arch > li, .case-cover, .case-shots a, .case-end';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('pointerover', event => {
+    if (event.pointerType !== 'mouse' || calm.matches) return;
+    for (let el = event.target.closest(GLASS); el; el = el.parentElement.closest(GLASS)) {
+      if (el.contains(event.relatedTarget) || el.querySelector(':scope > .glint')) continue;
+      const line = document.createElement('span');
+      line.className = 'glint';
+      line.setAttribute('aria-hidden', 'true');
+      el.prepend(line);
+      const { left, width, height } = line.getBoundingClientRect();
+      const edge = 70 + height * .15; // Room for the slant, so the line starts and ends out of sight.
+      const across = [-edge, width + edge];
+      if (event.clientX > left + width / 2) across.reverse();
+      line.style.cssText = `--from:${across[0]}px;--to:${across[1]}px;--gt:${Math.min(1500, 700 + width * .7)}ms`;
+      line.addEventListener('animationend', () => line.remove());
+    }
+  });
 
   document.addEventListener('pointerdown', event => {
     const button = event.target.closest('.btn');
