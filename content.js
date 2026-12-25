@@ -32,7 +32,6 @@
     if (/^(https?:|mailto:)/i.test(value)) return value;
     return /^[a-z][a-z0-9+.-]*:|^\/\//i.test(value) ? '' : base + value;
   }
-  const button = (label, url, style, name) => url && el('a', { class: `btn ${style} btn-small`, href: url, target: '_blank', rel: 'noreferrer', 'aria-label': `${label}, ${name}` }, label, icon());
   const paragraphs = list => (list || []).map(text => el('p', {}, text));
   /* "Name: text" lines become a title and a description. */
   function split(line) {
@@ -41,61 +40,79 @@
   }
 
   /* ---------- Home page ---------- */
-  const NUMBERS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
   const two = number => String(number).padStart(2, '0');
   const $ = selector => document.querySelector(selector);
   const text = (selector, value) => { const node = $(selector); if (node && value) node.textContent = value; };
 
-  function projectCard(project, lead) {
+  /* The database has no short text for the projects written into this site, so theirs is read from the page itself. */
+  const written = {};
+  document.querySelectorAll('.project-mini').forEach(card => {
+    const [about, tech] = card.querySelectorAll('p:not(.meta)');
+    written[card.querySelector('h3 a').getAttribute('href')] = { about: about.textContent, tech: tech.textContent };
+  });
+  const LEADS = 3;
+  /* Every project has a compact card. The first three also get a large row. */
+  function projectCard(project, lead, i, count) {
     const page = safe(project.page_url) || `${base}project.html?p=${encodeURIComponent(project.slug)}`;
-    const cover = safe(project.cover_url);
+    const cover = safe(project.cover_url), live = safe(project.live_url);
     const small = /^src\/assets\/project-covers\/[\w-]+\.webp$/.test(project.cover_url) && project.cover_url.replace('.webp', '-720.webp');
-    const wide = lead ? '1160px' : '766px';
-    return el('article', { class: lead ? 'project-card neuro' : 'project-card', data: { category: project.categories.join(' ') } },
-      el('div', { class: 'project-inner' },
-        el('a', { class: 'project-visual', href: page, tabindex: '-1', 'aria-hidden': 'true' },
-          cover && el('img', { src: cover, srcset: small && `${small} 720w, ${cover} 1280w`, sizes: small && `(max-width: ${lead ? 1160 : 860}px) calc(100vw - 40px), ${wide}`, alt: '', loading: 'lazy' })),
-        el('div', { class: 'project-body glass' },
-          el('div', { class: 'project-head' },
-            safe(project.logo_url) && el('img', { class: 'proj-logo', src: safe(project.logo_url), alt: '', width: 52, height: 52, loading: 'lazy' }),
-            el('div', {}, el('h3', {}, el('a', { href: page }, project.title)), el('p', { class: 'meta' }, project.meta))),
-          el('div', { class: 'project-links' },
-            el('a', { class: 'btn btn-primary btn-small', href: page, 'aria-label': `Full case study, ${project.title}` }, 'Full case study'),
-            button('Live demo', safe(project.live_url), 'btn-quiet', project.title),
-            button('GitHub', safe(project.github_url), 'btn-quiet', project.title)))));
+    const known = written[page] || {};
+    const about = project.subtitle || known.about, tech = project.stack.length ? project.stack.slice(0, 6).join(' \u00b7 ') : known.tech;
+    const more = (label, url) => url && el('a', { class: 'text-link', href: url, target: '_blank', rel: 'noreferrer', 'aria-label': `${label}, ${project.title}` }, label, icon());
+    const picture = el('a', { class: lead ? 'project-visual frame' : 'frame', href: page, tabindex: '-1', 'aria-hidden': 'true' },
+      el('span', {}, cover && el('img', { src: cover, srcset: small && `${small} 720w, ${cover} 1280w`, sizes: small && `(max-width: 860px) calc(100vw - 40px), ${lead ? 768 : 526}px`, alt: '', loading: 'lazy' })));
+    const words = [
+      el('p', { class: 'meta' }, live && el('i', { class: 'led', 'aria-hidden': 'true' }), project.meta),
+      el('h3', {}, el('a', { href: page }, project.title)),
+      about && el('p', {}, about), tech && el('p', { class: 'tech' }, tech),
+      el('div', { class: 'project-links' },
+        el('a', { class: 'text-link', href: page, 'aria-label': `Read the case study, ${project.title}` }, 'Read the case study', icon()),
+        more('Live demo', live), more('GitHub', safe(project.github_url)))
+    ].filter(Boolean);
+    const data = { category: project.categories.join(' ') };
+    if (lead) return el('article', { class: 'project-card', data }, el('div', { class: 'project-inner' }, picture, el('div', { class: 'project-body glass' }, words)));
+    const extra = i >= LEADS;
+    return el('article', { class: extra && i === count - 1 && (count - LEADS) % 2 ? 'project-mini alone glass' : 'project-mini glass', data, 'data-lead': !extra, hidden: !extra }, picture, words);
   }
-
-  const timelineItem = (period, title, under, extra, score) => el('li', { class: 'timeline-item glass' },
-    el('p', { class: 'meta' }, period),
-    el('div', {}, el('h3', {}, title), under, extra),
-    score);
 
   function experience(item) {
-    const points = item.points.map(point => el('li', {}, point));
-    const link = safe(item.link_url);
-    if (link && points.length) {
-      const own = /\.(webp|png|jpe?g)$/i.test(link);
-      points[points.length - 1].append(' ', el('a', own ? { href: link, 'data-cert': 'auto', 'data-title': item.title } : { href: link }, item.link_label || 'Read more'));
-    }
-    return timelineItem(item.period, item.title, item.organization && el('p', { class: 'meta' }, item.organization), points.length > 0 && el('ul', {}, points));
+    const [first, ...rest] = item.points, link = safe(item.link_url);
+    const own = /\.(webp|png|jpe?g)$/i.test(link);
+    const kind = /intern/i.test(item.title) ? 'Internship' : /freelance/i.test(item.title) ? 'Freelance' : '';
+    return el('li', { class: 'timeline-item glass' },
+      el('p', { class: 'when' }, item.period),
+      el('div', {},
+        kind && el('p', { class: 'pill' }, kind),
+        el('h3', {}, item.title),
+        item.organization && el('p', { class: 'place' }, item.organization),
+        first && el('p', { class: 'first' }, first),
+        (rest.length > 0 || link) && el('div', { class: 'more-row' },
+          rest.length > 0 && el('details', {},
+            el('summary', { class: 'btn btn-quiet' }, el('span', { class: 'more' }, 'View details'), el('span', { class: 'less' }, 'Hide details')),
+            el('ul', {}, rest.map(point => el('li', {}, point)))),
+          link && el('a', own ? { class: 'text-link', href: link, 'data-cert': 'auto', 'data-title': item.title } : { class: 'text-link', href: link }, item.link_label || 'Read more', icon()))));
   }
+
+  const school = item => el('li', { class: 'timeline-item glass' },
+    el('div', {}, el('p', { class: 'when' }, item.period), el('h3', {}, item.course || item.title), item.course && el('p', { class: 'place' }, item.title)),
+    item.score && el('p', { class: 'score' }, el('strong', {}, item.score), el('span', {}, item.score_label)));
 
   const certificate = item => el('article', { class: item.badge_url ? 'cert has-badge glass' : 'cert glass' },
     safe(item.badge_url) && el('img', { class: 'cert-badge', src: safe(item.badge_url), alt: '', width: 64, height: 64, loading: 'lazy' }),
     el('h3', {}, item.title), el('p', { class: 'meta' }, item.meta), el('p', {}, item.description),
-    safe(item.image_url) && el('p', {}, el('a', { 'data-cert': 'auto', 'data-second': safe(item.second_image_url), class: 'text-link', href: safe(item.image_url), 'aria-label': `View Certificate, ${item.title}` }, 'View Certificate', icon())));
+    safe(item.image_url) && el('p', {}, el('a', { 'data-cert': 'auto', 'data-second': safe(item.second_image_url), class: 'text-link', href: safe(item.image_url), 'aria-label': `View Certificate, ${item.title}` }, 'View', icon())));
 
   function eventRow(item) {
     const inside = [el('b', {}, item.title), el('span', {}, item.description)];
     const image = safe(item.image_url);
-    return el('li', {}, image ? el('a', { class: 'glass', 'data-cert': 'auto', href: image }, inside, icon()) : el('div', { class: 'glass' }, inside));
+    return el('li', {}, image ? el('a', { class: 'glass', 'data-cert': 'auto', href: image }, inside, el('small', {}, 'View certificate', icon())) : el('div', { class: 'glass' }, inside));
   }
 
   /* An emptied list hides its section and the links to it. */
   function fill(id, container, items) {
     const section = document.getElementById(id);
     section.hidden = items.length === 0;
-    document.querySelectorAll(`.nav-links a[href="#${id}"], .section-index a[href="#${id}"]`).forEach(link => { (link.closest('li') || link).hidden = section.hidden; });
+    document.querySelectorAll(`.nav-links a[href="#${id}"], .foot-nav a[href="#${id}"]`).forEach(link => { (link.closest('li') || link).hidden = section.hidden; });
     section.querySelector(container).replaceChildren(...items);
   }
 
@@ -106,26 +123,25 @@
     const copy = $('.about-copy'), hello = copy.querySelector('.text-link');
     if (me.about.length) copy.replaceChildren(...paragraphs(me.about), hello);
     const facts = document.querySelectorAll('.about-facts strong');
-    [two(count), me.cgpa, me.graduation].forEach((value, i) => { if (value && facts[i]) facts[i].textContent = value; });
+    [two(count), me.cgpa, two(data.certificates.length), me.graduation].forEach((value, i) => { if (value && facts[i]) facts[i].textContent = value; });
+    text('#gradYear', me.graduation);
+    text('.foot-line', `${me.tagline} ${me.tagline_more}`);
     text('#projects .section-intro', me.projects_intro);
     text('.contact-email', me.email);
     document.querySelectorAll('a[href^="mailto:"]').forEach(link => { link.href = `mailto:${me.email}`; });
-    const [github, linkedin] = document.querySelectorAll('.contact-socials a');
-    if (safe(me.github_url)) github.href = safe(me.github_url);
-    if (safe(me.linkedin_url)) linkedin.href = safe(me.linkedin_url);
+    for (const name of ['github', 'linkedin']) if (safe(me[`${name}_url`])) document.querySelectorAll(`[data-link="${name}"]`).forEach(link => { link.href = safe(me[`${name}_url`]); });
     /* An uploaded resume opens as a PDF. Without one, the popup in the page is used. */
     if (safe(me.resume_url)) document.querySelectorAll('[data-sheet]').forEach(link => {
       link.href = safe(me.resume_url); link.target = '_blank'; link.rel = 'noopener';
       delete link.dataset.cert; delete link.dataset.sheet;
     });
 
-    fill('projects', '.project-grid', data.projects.map((project, i) => projectCard(project, i === 0)));
-    if (count) $('#projects h2').firstChild.textContent = `${NUMBERS[count] || count} ${count === 1 ? 'build' : 'builds'},`;
-    text('[data-filter="all"] span', two(count));
-    fill('skills', '.skills', data.skill_groups.map(group => el('div', { class: 'skill-row glass' }, el('h3', {}, group.title), el('ul', { class: 'chips' }, group.items.map(item => el('li', {}, item))))));
+    fill('projects', '.project-grid', data.projects.slice(0, LEADS).map(project => projectCard(project, true)));
+    $('.project-more').replaceChildren(...data.projects.map((project, i) => projectCard(project, false, i, count)));
+    document.querySelectorAll('.more-line, .project-filters').forEach(node => { node.hidden = count <= LEADS; });
+    fill('skills', '.skills', data.skill_groups.map(group => el('div', { class: 'skill-row glass' }, el('h3', {}, group.title), el('ul', {}, group.items.map(item => el('li', {}, item))))));
     fill('internships', '.timeline', data.experiences.map(experience));
-    fill('education', '.timeline', data.education.map(item => timelineItem(item.period, item.title, item.course && el('p', {}, item.course), null,
-      item.score && el('p', { class: 'score' }, el('strong', {}, item.score), el('span', {}, item.score_label)))));
+    fill('education', '.timeline', data.education.map(school));
     fill('certificates', '.cert-grid', data.certificates.map(certificate));
     fill('hackathons', '.link-list', data.events.map(eventRow));
     document.dispatchEvent(new Event('contentchange'));

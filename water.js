@@ -1,35 +1,51 @@
-/* Decoration shared by every page: bubbles rising behind the glass, a band of light across glass on hover,
-   and a ripple where a button is pressed.
+/* Decoration shared by every page: glass shapes and soft light drifting behind the page, a band of light
+   across glass on hover, and a ripple where a button is pressed.
    The movement is CSS transforms only, so it stays off the main thread. */
 (() => {
   const small = matchMedia('(max-width: 640px)').matches;
-  /* left %, size px, seconds to rise, head start 0-1, sideways sway px. Uneven on purpose. */
-  const BUBBLES = [
-    [4, 132, 46, .62, 26], [13, 34, 27, .18, 16], [21, 64, 36, .86, 22], [31, 18, 21, .44, 10],
-    [38, 92, 42, .3, 28], [47, 26, 25, .74, 14], [55, 48, 33, .08, 18], [63, 14, 19, .56, 8],
-    [70, 78, 39, .92, 24], [77, 30, 26, .36, 14], [84, 164, 54, .5, 30], [91, 42, 30, .14, 16],
-    [96, 22, 23, .7, 10], [58, 112, 48, .68, 26]
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  /* kind, left vw, top vh, size px, seconds each way, drift vw, drift vh, turn deg, end scale. Marked shapes are left out on phones. */
+  const LIGHT = [
+    ['blue', -19, -14, 920, 8, 15, 14, 0, 1.2], ['white', 62, 26, 780, 9.5, -14, -13, 0, 1.18], ['blue', 23, 68, 720, 8.6, 12, -12, 0, .86, 1]
+  ];
+  const SHAPES = [
+    ['ring', 71, 11, 286, 6.5, -7, 12, 110, 1.1], ['ball', 7, 47, 124, 7.4, 8, -12, -100, .92], ['tile', 73, 70, 156, 7, -9, -9, 86, 1.1],
+    ['ring', 30, 81, 148, 7.8, 7, -12, -90, .92], ['ball', 41, 7, 66, 6.8, -8, 8, 80, 1.1, 1], ['tile', 11, 21, 114, 6.2, -6, 11, 100, 1.1, 1], ['ball', 82, 45, 184, 8.2, 6, -12, -100, .9, 1]
   ];
   const layer = document.createElement('div');
-  layer.className = 'bubbles';
+  layer.className = 'ambient';
   layer.setAttribute('aria-hidden', 'true');
-  for (const [x, size, time, start, sway] of small ? BUBBLES.filter((_, i) => i % 2 === 0) : BUBBLES) {
-    const bubble = document.createElement('i');
-    bubble.style.cssText = `--x:${x}%;--d:${Math.round(size * (small ? .55 : 1))}px;--t:${time}s;--start:${start};--sway:${small ? sway / 2 : sway}px`;
-    /* Fainter where it passes behind text. */
-    if (small || (x > 8 && x < 82)) bubble.className = 'faint';
-    layer.append(bubble);
-  }
+  const planes = [LIGHT, SHAPES].map(group => {
+    const plane = document.createElement('div');
+    for (const [kind, x, y, size, time, dx, dy, turn, grow, large] of group) {
+      if (small && large) continue;
+      const shape = document.createElement('i');
+      shape.className = kind;
+      shape.style.cssText = `--x:${x}vw;--y:${y}vh;--d:min(${size}px, ${(size * .112).toFixed(1)}vw);--t:${time}s;--dx:${dx}vw;--dy:${dy}vh;--turn:${turn}deg;--grow:${grow}`;
+      if (small) { shape.style.setProperty('--d', `${Math.round(size * .42)}px`); shape.style.opacity = .6; }
+      plane.append(shape);
+    }
+    layer.append(plane);
+    return plane;
+  });
   document.body.prepend(layer);
+  /* The two planes pass at different speeds as the page scrolls, which gives them depth. */
+  let frame = 0;
+  const depth = () => {
+    frame = 0;
+    const room = document.documentElement.scrollHeight - innerHeight, at = room > 0 ? scrollY / room : 0;
+    planes.forEach((plane, i) => { plane.style.transform = `translateY(${((i ? 9 : 5) - at * (i ? 26 : 15)).toFixed(2)}vh)`; });
+  };
+  if (!calm.matches) { addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(depth); }, { passive: true }); depth(); }
 
   /* Anything that keeps moving needs a way to stop it. */
   const KEY = 'pnr_still_water';
-  const foot = document.querySelector('.footer .container');
-  if (foot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const foot = document.querySelector('.foot-end');
+  if (foot && !calm.matches) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'water-btn';
-    const set = still => { layer.classList.toggle('still', still); button.textContent = still ? 'Play bubbles' : 'Pause bubbles'; };
+    const set = still => { layer.classList.toggle('still', still); button.textContent = still ? 'Play background' : 'Pause background'; };
     let still = false;
     try { still = localStorage.getItem(KEY) === '1'; } catch { /* storage is blocked */ }
     set(still);
@@ -41,8 +57,7 @@
   }
 
   /* One band per element. It is created on entry, and removed once it has glided back out. */
-  const GLASS = '.btn, .nav, .project-body, .cert, .skill-row, .about-facts > div, .timeline-item, .link-list .glass, .gh-stats, .gh-repos a, .contact-form, .arch > li, .case-cover, .case-shots a, .case-end';
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const GLASS = '.btn, .pill, .nav, .project-body, .project-mini, .fact-card, .most-used, .cert, .skill-row, .about-facts > div, .timeline-item, .link-list .glass, .gh-stats, .gh-repos a, .contact-form, .arch > li, .case-cover, .case-shots a, .case-end';
   const glides = new WeakMap();
   /* Every glass element the pointer crossed the edge of, including the ones around it. */
   function crossed(event, act) {

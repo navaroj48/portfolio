@@ -17,7 +17,7 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && na
 document.addEventListener('click', event => { if (!event.target.closest('.nav')) setMenu(false); });
 matchMedia('(min-width: 1101px)').addEventListener('change', () => setMenu(false));
 
-/* ---------- Sliding indicators (nav and project filter) ---------- */
+/* ---------- Sliding indicator in the nav ---------- */
 function moveTo(thumb, target) {
   /* Read everything first: writing in between makes the browser lay out the page again. */
   const { offsetLeft: x, offsetTop: y, offsetWidth: w, offsetHeight: h } = target;
@@ -39,36 +39,27 @@ if ('IntersectionObserver' in window) {
   }), { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('main > section[id]').forEach(section => spy.observe(section));
 }
-const thumb = document.querySelector('.segmented-thumb');
-const placeThumb = () => moveTo(thumb, document.querySelector('[data-filter].active'));
 addEventListener('resize', placePill);
-/* The observer reports sizes once the browser has laid out the page, so nothing forces an early layout.
-   Transitions switch on after the indicator is in place. */
-if ('ResizeObserver' in window) new ResizeObserver(placeThumb).observe(thumb.parentElement);
-else { placeThumb(); addEventListener('resize', placeThumb); }
+document.fonts?.ready.then(placePill);
+/* Transitions switch on after the indicator is in place. */
 requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
 
-/* ---------- Project filter ---------- */
-document.querySelectorAll('[data-filter]').forEach(button => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    document.querySelectorAll('[data-filter]').forEach(other => {
-      other.classList.toggle('active', other === button);
-      other.setAttribute('aria-pressed', String(other === button));
-    });
-    placeThumb();
-    let visibleCount = 0;
-    document.querySelectorAll('.project-card').forEach(card => {
-      const wasHidden = card.hidden;
-      card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
-      card.classList.remove('waiting');
-      card.classList.toggle('fade-in', wasHidden && !card.hidden);
-      if (!card.hidden) visibleCount += 1;
-    });
-    const category = { all: 'all projects', ai: 'AI and machine learning projects', fullstack: 'full-stack projects' }[filter];
-    $('projectStatus').textContent = `Showing ${visibleCount} ${category}.`;
+/* ---------- Project groups ----------
+   "More work" leaves out the projects already shown large above. */
+document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+  const group = button.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+  const cards = [...document.querySelectorAll('.project-mini')];
+  const shown = cards.filter(card => group === 'more' ? !('lead' in card.dataset) : card.dataset.category.split(' ').includes(group));
+  cards.forEach(card => {
+    card.hidden = !shown.includes(card);
+    card.classList.remove('waiting', 'arrived', 'fade-in', 'alone');
+    void card.offsetWidth; // Restarts the entrance.
+    if (!card.hidden) card.classList.add('fade-in');
   });
-});
+  if (shown.length % 2) shown.at(-1).classList.add('alone');
+  $('projectStatus').textContent = `Showing ${shown.length} ${{ more: 'more projects', ai: 'AI and machine learning projects', fullstack: 'full-stack projects' }[group]}.`;
+}));
 
 /* Counts up to the number already in the page, keeping its shape: 06, 8.86, 2027. */
 function countFact(node) {
@@ -88,101 +79,81 @@ function countFact(node) {
 /* ---------- Reveals: only for blocks that start below the fold ---------- */
 if ('IntersectionObserver' in window && !reduceMotion.matches) {
   const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (!entry.isIntersecting && entry.boundingClientRect.top > 0) { entry.target.classList.add('waiting'); return; }
-    entry.target.classList.replace('waiting', 'arrived');
+    /* Plays again each time a block comes back from below. */
+    if (!entry.isIntersecting && entry.boundingClientRect.top > 0) { entry.target.classList.remove('arrived', 'fade-in'); entry.target.classList.add('waiting'); return; }
+    if (!entry.isIntersecting || !entry.target.classList.replace('waiting', 'arrived')) return;
     if (entry.target.matches('.about-facts')) entry.target.querySelectorAll('strong').forEach(countFact);
-    reveal.unobserve(entry.target);
   }), { rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.section-heading, .project-card, .about-copy, .about-facts, .skills, .timeline-item, .cert, .link-list, .contact-copy, .contact-form').forEach(el => reveal.observe(el));
+  const BLOCKS = '.section-heading, .project-body, .project-mini, .about-copy > p:not(:first-child), .about-facts, .fact-card, .most-used, .skill-row, .timeline-item, .cert, .link-list li, .gh-stats, .contact-form, .foot-line';
+  const watch = () => document.querySelectorAll(BLOCKS).forEach(el => reveal.observe(el));
+  watch();
+  document.addEventListener('contentchange', watch);
   document.querySelector('.hero-copy').classList.add('enter');
 }
 
 /* ---------- Light that follows the pointer across a glass surface ---------- */
 if (matchMedia('(hover: hover)').matches) document.addEventListener('pointermove', event => {
-  const el = event.target.closest?.('.project-body, .btn-glass, .cert, .skill-row, .timeline-item, .link-list .glass, .gh-repos a, .about-facts > div');
+  const el = event.target.closest?.('.project-body, .project-mini, .cert, .skill-row, .timeline-item, .link-list .glass, .gh-repos a, .about-facts > div');
   if (!el) return;
   const box = el.getBoundingClientRect();
   el.style.setProperty('--mx', event.clientX - box.left + 'px');
   el.style.setProperty('--my', event.clientY - box.top + 'px');
 }, { passive: true });
 
-/* ---------- Refraction ----------
-   Draws a displacement map for a rounded shape: neutral in the middle, bending
-   inward near the rim. Red carries the x shift and green the y shift. */
-function setRefraction(filterId, width, height, radius, bezel) {
-  if (!width || !height) return;
-  const canvas = document.createElement('canvas');
-  canvas.width = width; canvas.height = height;
-  const context = canvas.getContext('2d'), image = context.createImageData(width, height);
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    const px = x + .5 - width / 2, py = y + .5 - height / 2;
-    const qx = Math.max(Math.abs(px) - (width / 2 - radius), 0), qy = Math.max(Math.abs(py) - (height / 2 - radius), 0);
-    const length = Math.hypot(qx, qy) || 1;
-    const depth = Math.min(Math.max(1 - (radius - length) / bezel, 0), 1);
-    const bend = depth * depth * 127, i = (y * width + x) * 4;
-    image.data[i] = 128 - Math.sign(px) * qx / length * bend;
-    image.data[i + 1] = 128 - Math.sign(py) * qy / length * bend;
-    image.data[i + 2] = 128;
-    image.data[i + 3] = 255;
-  }
-  context.putImageData(image, 0, 0);
-  const filter = $(filterId), map = filter.querySelector('feImage');
-  [filter, map].forEach(el => { el.setAttribute('x', 0); el.setAttribute('y', 0); el.setAttribute('width', width); el.setAttribute('height', height); });
-  map.setAttribute('href', canvas.toDataURL());
-}
-/* Used in Chromium only, and not on phones, to save work. Everyone else gets the plain lens and blurred nav.
-   Drawn when the browser is idle, so it never delays the page. */
-const whenIdle = window.requestIdleCallback ? task => requestIdleCallback(task, { timeout: 2000 }) : task => setTimeout(task, 200);
-const nav = $('nav');
-const canRefract = Boolean(navigator.userAgentData?.brands.some(b => b.brand === 'Chromium')) && matchMedia('(hover: hover) and (min-width: 861px)').matches;
-const canRefractBehind = canRefract && matchMedia('(min-width: 1101px)').matches;
-if (canRefractBehind && 'ResizeObserver' in window) new ResizeObserver(() => whenIdle(() => {
-  setRefraction('refract-nav', nav.offsetWidth, nav.offsetHeight, nav.offsetHeight / 2, 22);
-  nav.classList.add('refracts');
-})).observe(nav);
-
-/* ---------- Hero lens ---------- */
-(() => {
-  const stage = $('lensStage'), lens = $('lens'), view = lens.querySelector('.lens-view'), photo = view.firstElementChild;
-  const ZOOM = 1.25;
-  let size, d, frame = 0;
-  const target = { x: .38, y: .46 }, now = { x: .38, y: .46 };
-  function draw() {
-    const cx = now.x * size, cy = now.y * size;
-    lens.style.setProperty('--lx', cx - d / 2 + 'px');
-    lens.style.setProperty('--ly', cy - d / 2 + 'px');
-    photo.style.setProperty('--ix', d / 2 - cx * ZOOM + 'px');
-    photo.style.setProperty('--iy', d / 2 - cy * ZOOM + 'px');
-  }
-  function step() {
-    now.x += (target.x - now.x) * .16; now.y += (target.y - now.y) * .16;
-    const settled = Math.abs(target.x - now.x) + Math.abs(target.y - now.y) < .0008;
-    if (settled) Object.assign(now, target);
-    draw();
-    frame = settled ? 0 : requestAnimationFrame(step);
-  }
-  function aim(x, y) {
-    target.x = Math.min(Math.max(x, .16), .84); target.y = Math.min(Math.max(y, .16), .84);
-    lens.setAttribute('aria-valuenow', Math.round(target.x * 100));
-    lens.setAttribute('aria-valuetext', `${Math.round(target.x * 100)}% across, ${Math.round(target.y * 100)}% down`);
-    if (reduceMotion.matches) { Object.assign(now, target); draw(); } else if (!frame) frame = requestAnimationFrame(step);
-  }
-  function measure() {
-    size = stage.clientWidth; d = lens.offsetWidth;
-    photo.style.setProperty('--iw', size * ZOOM + 'px');
-    if (canRefract) whenIdle(() => { setRefraction('refract-lens', d, d, d / 2, d * .14); view.classList.add('refracts'); });
-    draw();
-  }
-  const follow = event => { const box = stage.getBoundingClientRect(); aim((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height); };
-  stage.addEventListener('pointermove', event => { if (event.pointerType === 'mouse' || lens.hasPointerCapture(event.pointerId)) follow(event); });
-  stage.addEventListener('pointerdown', event => { if (event.target.closest('.lens')) lens.setPointerCapture(event.pointerId); });
-  stage.addEventListener('click', follow);
-  lens.addEventListener('keydown', event => {
-    const move = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05] }[event.key];
-    if (move) { event.preventDefault(); aim(target.x + move[0], target.y + move[1]); }
+/* ---------- Hero ----------
+   The name is split into letters, which swell near the pointer like text under a magnifying glass.
+   The portrait and its disc shift a little in opposite directions. */
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.matches;
+if (fine) {
+  const name = document.querySelector('.hero-name'), portrait = $('portrait'), hero = $('top');
+  name.setAttribute('aria-label', name.textContent);
+  const letters = [...name.children].flatMap(line => {
+    const parts = [...line.textContent].map(letter => {
+      const node = document.createElement(letter === ' ' ? 'span' : 'b');
+      node.textContent = letter;
+      node.setAttribute('aria-hidden', 'true');
+      return node;
+    });
+    line.replaceChildren(...parts);
+    return parts.filter(node => node.localName === 'b');
   });
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage); else measure();
-})();
+  let point = null, frame = 0;
+  const draw = () => {
+    frame = 0;
+    const spots = point && letters.map(letter => { const line = letter.offsetParent.getBoundingClientRect(); return [line.left + letter.offsetLeft + letter.offsetWidth / 2, line.top + letter.offsetTop + letter.offsetHeight / 2]; });
+    letters.forEach((letter, i) => {
+      const near = point ? Math.max(0, 1 - Math.hypot(point.x - spots[i][0], point.y - spots[i][1]) / 130) : 0;
+      letter.style.transform = near ? `scale(${1 + near * near * .3})` : '';
+    });
+    portrait.style.setProperty('--px', point ? point.x / innerWidth * 2 - 1 : 0);
+    portrait.style.setProperty('--py', point ? point.y / innerHeight * 2 - 1 : 0);
+  };
+  const move = next => { point = next; if (!frame) frame = requestAnimationFrame(draw); };
+  hero.addEventListener('pointermove', event => move({ x: event.clientX, y: event.clientY }), { passive: true });
+  hero.addEventListener('pointerleave', () => move(null));
+}
+
+/* ---------- About: the opening words light up one by one as they scroll up ---------- */
+if (!reduceMotion.matches) {
+  let words = [], frame = 0, text;
+  const draw = () => {
+    frame = 0;
+    if (!text) return;
+    const box = text.getBoundingClientRect();
+    const done = (innerHeight * .9 - box.top) / (innerHeight * .35 + box.height) * (words.length + 3);
+    words.forEach((word, i) => { word.style.opacity = Math.min(1, Math.max(.55, .55 + (done - i) * .15)); });
+  };
+  const split = () => {
+    text = document.querySelector('.about-copy > p:first-child');
+    if (!text || text.querySelector('b')) return;
+    words = text.textContent.trim().split(/\s+/).map(value => { const word = document.createElement('b'); word.textContent = value; return word; });
+    text.replaceChildren(...words.flatMap(word => [word, ' ']));
+    draw();
+  };
+  split();
+  document.addEventListener('contentchange', split);
+  addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(draw); }, { passive: true });
+}
 
 /* ---------- Certificate and resume popup ----------
    Each link points at the real file, so it still works without script.
