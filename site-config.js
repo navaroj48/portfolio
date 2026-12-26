@@ -2,8 +2,8 @@
    supabase/setup.sql decide what they can reach. Never put a secret key here.
    While these are empty, the site shows the content written in the pages. */
 window.SITE_DB = {
-  url: 'https://jhysdvepncrsiudysxwg.supabase.co',
-  key: 'sb_publishable__C1lA7zIkj91ItaH4KXhYw_eLTpngvy',
+  url: 'https://rsvwjsxrhhjoechpdmgx.supabase.co',
+  key: 'sb_publishable_XrzXB3rzHnwKOLagePzY2w_M1cl5TpA',
   /* Names that can be typed instead of the email on the admin page. Use lowercase. */
   usernames: { navarojreddy48: 'navarojreddy48@gmail.com' }
 };
