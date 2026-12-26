@@ -53,7 +53,7 @@
           <li><p class="arch-label">Frontend</p><ul><li><b>React and Vite</b><span>Separate routes and layout for each role</span></li></ul></li>
           <li><p class="arch-label">Backend</p><ul><li><b>Flask REST API</b><span>Requests, approvals, role checks and audit log</span></li></ul></li>
           <li><p class="arch-label">Monitoring agents</p><ul><li><b>Outpass</b><span>Late returns</span></li><li><b>Leave</b><span>Long waits and frequent leave</span></li><li><b>Complaint</b><span>Priority and delays</span></li><li><b>Security</b><span>Risk scores and incidents</span></li></ul></li>
-          <li><p class="arch-label">Data and messages</p><ul><li><b>MySQL</b><span>29 tables</span></li><li><b>Email</b><span>Parent OTP and overdue notices</span></li></ul></li>
+          <li><p class="arch-label">Data and messages</p><ul><li><b>MySQL</b><span>30 tables</span></li><li><b>Email</b><span>Parent OTP and overdue notices</span></li></ul></li>
         </ol>
       </div>
     </section>
@@ -63,7 +63,7 @@
     </section>
     <section class="case-section" aria-labelledby="details">
       <h2 id="details">Key details</h2>
-      <ul class="case-feats"><li><h3>Complaints that can&rsquo;t be forgotten</h3><p>Complaints are given a priority automatically, flagged if nobody is assigned in 2 hours, and escalated to the warden after 48.</p></li><li><h3>Leave patterns</h3><p>The leave agent flags requests that have waited over 6 hours and students with 5 or more requests in 30 days.</p></li><li><h3>Safer sign-in</h3><p>Passwords are stored hashed, and repeated failed logins lock the account for a few minutes.</p></li><li><h3>Audit log</h3><p>Sensitive actions are recorded so they can be reviewed later.</p></li></ul>
+      <ul class="case-feats"><li><h3>Complaints that can&rsquo;t be forgotten</h3><p>Complaints are given a priority automatically, flagged if nobody is assigned in 2 hours, and escalated to the warden after 48.</p></li><li><h3>Leave patterns</h3><p>The leave agent flags requests that have waited over 6 hours and students with 5 or more requests in 30 days.</p></li><li><h3>Safer sign-in</h3><p>Logins use signed tokens that expire. Passwords are stored hashed, and repeated failed logins lock the account for a few minutes.</p></li><li><h3>Audit log</h3><p>Sensitive actions are recorded so they can be reviewed later.</p></li></ul>
     </section>
     <section class="case-section" aria-labelledby="stack">
       <h2 id="stack">Tech stack</h2>

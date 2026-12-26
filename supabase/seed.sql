@@ -13,7 +13,7 @@ select tagline, tagline_more, hero_text, about, projects_intro, cgpa, graduation
    "I’m a B.Tech student in Computer Science Engineering (AIML) at MLR Institute of Technology, Hyderabad. Most of what I know came from building: image-processing tools in Python and OpenCV, then full web apps in React, Flask, MySQL and Java.",
    "The part I like best is the join between the two. A model only matters once someone can reach it through a clean interface."
   ],
-  "projects_intro": "A multimodal Alzheimer’s classifier, a leaf health checker, a hostel platform with monitoring agents, freelance billing software, a fleet dashboard and a price tracker. Filter by the side of the stack you care about.",
+  "projects_intro": "A multimodal Alzheimer’s classifier, a leaf health checker, a hostel platform with monitoring agents, freelance billing software, a fleet dashboard, a price tracker and two private Android apps. Filter by the side of the stack you care about.",
   "cgpa": "8.86",
   "graduation": "2027",
   "email": "navarojreddy48@gmail.com",
@@ -115,6 +115,34 @@ select slug, title, meta, categories, cover_url, logo_url, live_url, github_url,
   "github_url": "https://github.com/navarojreddy48/PriceWatcher_AI",
   "page_url": "projects/price-watcher.html",
   "position": 6,
+  "published": true
+ },
+ {
+  "slug": "samvahi",
+  "title": "Samvahi",
+  "meta": "Android app · Dec 2026",
+  "categories": [
+   "fullstack"
+  ],
+  "cover_url": "src/assets/project-covers/samvahi.webp",
+  "logo_url": "src/assets/project-logos/samvahi.svg",
+  "live_url": "https://navarojreddy48.github.io/samvahi/",
+  "github_url": "https://github.com/navarojreddy48/samvahi",
+  "page_url": "projects/samvahi.html",
+  "position": 7,
+  "published": true
+ },
+ {
+  "slug": "aegisvault",
+  "title": "AegisVault",
+  "meta": "Android app · Dec 2026",
+  "categories": [],
+  "cover_url": "src/assets/project-covers/aegisvault.webp",
+  "logo_url": "src/assets/project-logos/aegisvault.webp",
+  "live_url": "https://github.com/navarojreddy48/AegisVault/releases/latest",
+  "github_url": "https://github.com/navarojreddy48/AegisVault",
+  "page_url": "projects/aegisvault.html",
+  "position": 8,
   "published": true
  }
 ]$content$);

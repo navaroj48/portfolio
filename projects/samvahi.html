@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samvahi case study | Navaroj Reddy</title>
+  <meta name="description" content="Samvahi is an offline-first Android app for keeping track of money between people. Case study with architecture, workflow and tech stack." />
+  <link rel="icon" type="image/svg+xml" href="../src/assets/branding/pnr-mark.svg" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://navaroj.netlify.app/projects/samvahi.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://navaroj.netlify.app/projects/samvahi.html" />
+  <meta property="og:title" content="Samvahi case study" />
+  <meta property="og:description" content="Samvahi is an offline-first Android app for keeping track of money between people. Case study with architecture, workflow and tech stack." />
+  <meta property="og:image" content="https://navaroj.netlify.app/src/assets/branding/og-samvahi.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header class="site-header">
+    <nav class="nav glass" aria-label="Main navigation">
+      <a class="logo" href="../" aria-label="PNR Navaroj Reddy, home"><span class="mono" aria-hidden="true">PNR</span> Navaroj Reddy</a>
+      <a class="btn btn-quiet btn-small back-link" href="../#projects"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>All projects</a>
+    </nav>
+  </header>
+  <main id="main" class="case container" tabindex="-1">
+    <header class="case-hero">
+      <img class="proj-logo" src="../src/assets/project-logos/samvahi.svg" alt="" width="64" height="64">
+      <h1>Samvahi</h1>
+      <p class="section-intro">Private records of money between you and people you know</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="https://navarojreddy48.github.io/samvahi/" target="_blank" rel="noreferrer" aria-label="Download page, Samvahi">Download page<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn-quiet" href="https://github.com/navarojreddy48/samvahi" target="_blank" rel="noreferrer" aria-label="GitHub repository, Samvahi">GitHub repository<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      <dl class="case-facts"><div><dt>Date</dt><dd>Dec 2026</dd></div><div><dt>Type</dt><dd>Android app</dd></div><div><dt>Runs on</dt><dd>Android 8 or later</dd></div><div><dt>Status</dt><dd>Version 0.1.0, free release</dd></div></dl>
+      <a class="case-cover" href="../src/assets/project-covers/samvahi.webp" data-shot><img src="../src/assets/project-covers/samvahi.webp" srcset="../src/assets/project-covers/samvahi-720.webp 720w, ../src/assets/project-covers/samvahi.webp 1280w" sizes="(max-width: 1160px) calc(100vw - 40px), 1160px" alt="Samvahi home screen in dark and light themes, showing money lent, borrowed and shared in groups, using sample data" width="1280" height="760" fetchpriority="high"></a>
+    </header>
+    <section class="case-section" aria-labelledby="overview">
+      <h2 id="overview">Overview</h2>
+      <div class="case-copy"><p>Money between friends and family usually lives in chat messages and memory. Samvahi keeps it in one place and answers five questions: what is mine, what I&rsquo;m holding for others, what others hold for me, what I owe and what I&rsquo;m owed.</p><p>Private records work with no account and no connection. When two people want the same balance, they can open a shared account where each entry needs the other person&rsquo;s approval, or a shared group that splits bills.</p><p>The app never moves, holds or lends money. It is a small free release that has not had an independent security or legal review.</p></div>
+    </section>
+    <section class="case-section" aria-labelledby="architecture">
+      <h2 id="architecture">Architecture</h2>
+      <div>
+        <p class="case-lead">Private records stay on the phone. Shared money lives on a server that checks every change, and the app can only read those tables.</p>
+        <ol class="arch" aria-label="Samvahi architecture, from top to bottom">
+          <li><p class="arch-label">App</p><ul><li><b>Flutter and Riverpod</b><span>Home, People, Groups and Activity</span></li></ul></li>
+          <li><p class="arch-label">On the phone</p><ul><li><b>Drift over SQLCipher</b><span>Encrypted private records</span></li><li><b>Android Keystore</b><span>Protects the database keys</span></li><li><b>Outbox</b><span>Shared entries waiting to be sent</span></li></ul></li>
+          <li><p class="arch-label">Server</p><ul><li><b>Database functions</b><span>Check permission and version for each change</span></li><li><b>Google sign-in</b><span>Only needed for shared accounts and groups</span></li></ul></li>
+          <li><p class="arch-label">Data</p><ul><li><b>Supabase PostgreSQL</b><span>Row-level security on shared records</span></li></ul></li>
+          <li><p class="arch-label">Notifications</p><ul><li><b>Edge Function and Firebase</b><span>No names or amounts in the message</span></li></ul></li>
+        </ol>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="workflow">
+      <h2 id="workflow">Workflow</h2>
+      <ol class="steps"><li><h3>Add a private record</h3><p>Note money lent or borrowed, with a due date and a reminder. No account is needed.</p></li><li><h3>Invite someone</h3><p>Sign in with Google and share an invitation for a two-person account or a group.</p></li><li><h3>Add a shared entry</h3><p>It is saved on the phone first and sent when there is a connection.</p></li><li><h3>The other person decides</h3><p>An entry counts only after they approve it, so both people see the same balance.</p></li><li><h3>Settle up</h3><p>The receiver confirms a payment. Mistakes are handled with disputes and corrections.</p></li><li><h3>Back up</h3><p>A passphrase-protected backup can bring private records back on another phone.</p></li></ol>
+    </section>
+    <section class="case-section" aria-labelledby="details">
+      <h2 id="details">Key details</h2>
+      <ul class="case-feats"><li><h3>Exact amounts</h3><p>Money is stored as whole paise, never as decimals, and balances are always worked out from the records.</p></li><li><h3>Safe to retry</h3><p>Each write carries its own ID, so sending it again after a lost connection doesn&rsquo;t record it twice.</p></li><li><h3>One set of balance tests</h3><p>The app and the database run the same test cases, so both calculate balances the same way.</p></li><li><h3>No silent fallback</h3><p>If the encrypted database can&rsquo;t be opened, the app stops. It never replaces your records with an empty file.</p></li></ul>
+    </section>
+    <section class="case-section" aria-labelledby="stack">
+      <h2 id="stack">Tech stack</h2>
+      <dl class="case-stack"><div><dt>App</dt><dd><ul class="chips"><li>Flutter</li><li>Dart</li><li>Riverpod</li><li>GoRouter</li></ul></dd></div><div><dt>Local data</dt><dd><ul class="chips"><li>Drift</li><li>SQLite</li><li>SQLCipher</li></ul></dd></div><div><dt>Server</dt><dd><ul class="chips"><li>Supabase</li><li>PostgreSQL</li><li>Edge Functions</li></ul></dd></div><div><dt>Sign-in and notifications</dt><dd><ul class="chips"><li>Google sign-in</li><li>Firebase Cloud Messaging</li></ul></dd></div><div><dt>Testing</dt><dd><ul class="chips"><li>Flutter tests</li><li>Database tests</li><li>GitHub Actions</li></ul></dd></div></dl>
+    </section>
+    <section class="case-section case-wide" aria-labelledby="screens">
+      <h2 id="screens">Screens</h2>
+      <div class="case-shots">
+          <figure><a href="../src/assets/project-shots/samvahi-screens.webp" data-shot><img src="../src/assets/project-shots/samvahi-screens.webp" alt="Settings in the dark theme, and the home screen in the light theme. The amounts are samples." width="1280" height="760" loading="lazy"></a><figcaption>Settings in the dark theme, and the home screen in the light theme. The amounts are samples.</figcaption></figure>
+      </div>
+    </section>
+    <section class="case-end glass" aria-labelledby="code">
+      <h2 id="code">See how it&rsquo;s built</h2>
+      <p>The full source code is on GitHub.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="https://navarojreddy48.github.io/samvahi/" target="_blank" rel="noreferrer" aria-label="Download page, Samvahi">Download page<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn-quiet" href="https://github.com/navarojreddy48/samvahi" target="_blank" rel="noreferrer" aria-label="GitHub repository, Samvahi">GitHub repository<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+    </section>
+    <a class="case-next" href="aegisvault.html"><span>Next project</span><b>AegisVault</b></a>
+  </main>
+  <footer class="footer"><div class="container"><div class="foot-end"><p>&copy; Pulasani Navaroj Reddy &middot; Hand-built in Hyderabad</p></div></div></footer>
+  <dialog class="cert-dialog" id="shotDialog" aria-labelledby="shotTitle">
+    <div class="cert-panel glass">
+      <div class="cert-bar"><h2 id="shotTitle">Samvahi</h2><button class="cert-close" id="shotClose" type="button" aria-label="Close"><span></span><span></span></button></div>
+      <div class="cert-frame" id="shotFrame"></div>
+    </div>
+  </dialog>
+  <script src="../project.js"></script>
+  <script src="../water.js"></script>
+</body>
+</html>

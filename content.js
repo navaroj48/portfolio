@@ -69,7 +69,7 @@
       about && el('p', {}, about), tech && el('p', { class: 'tech' }, tech),
       el('div', { class: 'project-links' },
         el('a', { class: 'text-link', href: page, 'aria-label': `Read the case study, ${project.title}` }, 'Read the case study', icon()),
-        more('Live demo', live), more('GitHub', safe(project.github_url)))
+        more(/github\.io\/|\/releases\//.test(live) ? 'Download' : 'Live demo', live), more('GitHub', safe(project.github_url)))
     ].filter(Boolean);
     const data = { category: project.categories.join(' ') };
     if (lead) return el('article', { class: 'project-card', data }, el('div', { class: 'project-inner' }, picture, el('div', { class: 'project-body glass' }, words)));
