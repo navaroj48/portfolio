@@ -45,10 +45,12 @@
   const text = (selector, value) => { const node = $(selector); if (node && value) node.textContent = value; };
 
   /* The database has no short text for the projects written into this site, so theirs is read from the page itself. */
+  /* Matched by file name only, because Netlify serves "projects/name.html" links as "/projects/name". */
+  const nameOf = link => link.split('/').pop().replace(/\.html$/, '');
   const written = {};
   document.querySelectorAll('.project-mini').forEach(card => {
     const [about, tech] = card.querySelectorAll('p:not(.meta)');
-    written[card.querySelector('h3 a').getAttribute('href')] = { about: about.textContent, tech: tech.textContent };
+    written[nameOf(card.querySelector('h3 a').getAttribute('href'))] = { about: about.textContent, tech: tech.textContent };
   });
   const LEADS = 3;
   /* Every project has a compact card. The first three also get a large row. */
@@ -56,7 +58,7 @@
     const page = safe(project.page_url) || `${base}project.html?p=${encodeURIComponent(project.slug)}`;
     const cover = safe(project.cover_url), live = safe(project.live_url);
     const small = /^src\/assets\/project-covers\/[\w-]+\.webp$/.test(project.cover_url) && project.cover_url.replace('.webp', '-720.webp');
-    const known = written[page] || {};
+    const known = written[nameOf(page)] || {};
     const about = project.subtitle || known.about, tech = project.stack.length ? project.stack.slice(0, 6).join(' \u00b7 ') : known.tech;
     const more = (label, url) => url && el('a', { class: 'text-link', href: url, target: '_blank', rel: 'noreferrer', 'aria-label': `${label}, ${project.title}` }, label, icon());
     const picture = el('a', { class: lead ? 'project-visual frame' : 'frame', href: page, tabindex: '-1', 'aria-hidden': 'true' },
