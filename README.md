@@ -34,7 +34,7 @@ This portfolio showcases end-to-end projects spanning **Machine Learning, Comput
 | **NeuroFleetX** | React, Java Spring Boot, MySQL, Vite | Team project (my role: frontend and database management). Urban fleet operations platform with simulated vehicle tracking, traffic views and separate admin, manager, driver and customer portals. | [Repo](https://github.com/navarojreddy48/NeuroFleetX) |
 | **Restaurant Competitor Price Watcher** | React, Flask, MySQL, BeautifulSoup | Competitor menu scraping engine with scheduled data pipelines, pricing analytics, and automated price-drop notifications. | [Repo](https://github.com/navarojreddy48/PriceWatcher_AI) |
 | **Samvahi** | Flutter, Dart, SQLCipher, Supabase | Offline-first Android app for records of money between people, with shared accounts and groups. | [Repo](https://github.com/navarojreddy48/samvahi) · [Download](https://navarojreddy48.github.io/samvahi/) |
-| **AegisVault** | Kotlin, Jetpack Compose, Google Tink | Offline, encrypted Android vault for notes, photos, documents and videos. | [Repo](https://github.com/navarojreddy48/AegisVault) · [Download](https://github.com/navarojreddy48/AegisVault/releases/latest) |
+| **AegisVault** | Kotlin, Jetpack Compose, Google Tink | Offline, encrypted Android vault for notes, photos, documents and videos. | [Repo](https://github.com/navarojreddy48/AegisVault) · [Download](https://github.com/navarojreddy48/AegisVault/releases/latest/download/AegisVault.apk) |
 
 ---
 

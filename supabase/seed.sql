@@ -502,7 +502,7 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
    "src/assets/project-shots/aegisvault-setup.webp | The welcome screen, and choosing how a new vault is protected.",
    "src/assets/project-shots/aegisvault-inside.webp | Documents in the Blackbox vault, and its settings. The files are samples."
   ],
-  "live_url": "https://github.com/navarojreddy48/AegisVault/releases/latest",
+  "live_url": "https://github.com/navarojreddy48/AegisVault/releases/latest/download/AegisVault.apk",
   "logo_url": "src/assets/project-logos/aegisvault.webp",
   "overview": [
    "AegisVault is a private place on a phone for ID documents, financial papers, personal photos, videos and notes. Everything is encrypted before it is saved, and opens only when the vault is unlocked.",

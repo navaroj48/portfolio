@@ -55,6 +55,9 @@
   const $ = selector => document.querySelector(selector);
   const text = (selector, value) => { const node = $(selector); if (node && value) node.textContent = value; };
 
+  /* Files download on the same page, so they don't leave an empty tab behind. */
+  const newTab = url => /\.apk$/i.test(url) ? {} : { target: '_blank', rel: 'noreferrer' };
+
   const LEADS = 3;
   /* Every project has a compact card. The first three also get a large row. */
   function projectCard(project, lead, i, count) {
@@ -63,7 +66,7 @@
     const less = small(project.cover_url);
     const about = project.card_text || project.subtitle;
     const tech = project.card_tech || project.stack.flatMap(line => stackGroup(line)[1]).slice(0, 6).join(' \u00b7 ');
-    const more = (label, url) => url && el('a', { class: 'text-link', href: url, target: '_blank', rel: 'noreferrer', 'aria-label': `${label}, ${project.title}` }, label, icon());
+    const more = (label, url) => url && el('a', { class: 'text-link', href: url, ...newTab(url), 'aria-label': `${label}, ${project.title}` }, label, icon());
     const picture = el('a', { class: lead ? 'project-visual frame' : 'frame', href: page, tabindex: '-1', 'aria-hidden': 'true' },
       el('span', {}, cover && el('img', { src: cover, srcset: less && `${less} 720w, ${cover} 1280w`, sizes: less && `(max-width: 860px) calc(100vw - 40px), ${lead ? 768 : 526}px`, alt: '', loading: 'lazy' })));
     const words = [
@@ -186,7 +189,7 @@
     const project = data.projects[at], next = data.projects[(at + 1) % data.projects.length];
     const live = safe(project.live_url), github = safe(project.github_url), cover = safe(project.cover_url), less = small(project.cover_url);
     const liveLabel = /\/releases\//.test(live) ? 'Download the app' : /github\.io\//.test(live) ? 'Download page' : 'Live demo';
-    const link = (label, url, style) => url && el('a', { class: `btn ${style}`, href: url, target: '_blank', rel: 'noreferrer', 'aria-label': `${label}, ${project.title}` }, label, icon());
+    const link = (label, url, style) => url && el('a', { class: `btn ${style}`, href: url, ...newTab(url), 'aria-label': `${label}, ${project.title}` }, label, icon());
     const shot = (line, i) => {
       const bar = line.indexOf('|'), url = safe(bar < 0 ? line : line.slice(0, bar)), caption = bar < 0 ? '' : line.slice(bar + 1).trim();
       return url && el('figure', {}, el('a', { href: url, 'data-shot': '' }, el('img', { src: url, alt: caption || `${project.title}, screen ${i + 1}`, loading: 'lazy' })), caption && el('figcaption', {}, caption));
