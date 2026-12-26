@@ -1,9 +1,9 @@
 # Database and admin page
 
-The site works without a database: every page holds a full copy of the content.
-Connecting Supabase adds a private admin page at `/admin/`, a contact form that
-saves messages, and image uploads. If the database is unreachable, visitors see
-the copy in the pages.
+The home page shows the content stored in Supabase, which you edit in the private
+admin page at `/admin/`. While it loads, visitors see a placeholder. If the
+database does not answer, returning visitors see the last content their browser
+saved, and new visitors see a short message with a "Try again" button.
 
 ## Set up (once)
 
@@ -57,10 +57,11 @@ To change the username, edit `usernames` in `site-config.js`.
 
 ## Good to know
 
-- Free Supabase projects can be paused when unused. The site keeps working from
-  its built-in copy, but the admin page and contact form need the project running.
-- The built-in copy does not change when you edit in the admin page.
-  Update `index.html` now and then so both match.
+- Free Supabase projects can be paused when unused. New
+  visitors then see "The portfolio could not be loaded" until you restore it.
+- `index.html` still holds a written copy for search engines, link previews and
+  visitors without JavaScript. Update it now and then so both match.
+- To show that copy to everyone again, remove `load.js` from `index.html`.
 - The first six projects keep their own designed case study pages in `projects/`.
   New projects get a page at `project.html?p=address-name`.
 - Everyone can read published content. Only people in `private.admins` can change

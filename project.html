@@ -8,6 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="src/assets/branding/pnr-mark.svg" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
+  <script src="site-config.js"></script>
+  <script src="load.js"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -23,7 +25,7 @@
     </nav>
   </header>
   <main id="main" class="case container" tabindex="-1">
-    <div id="projectPage"><p class="section-intro" role="status">Loading project...</p><noscript><p>This page needs JavaScript. <a href="index.html#projects">See all projects</a>.</p></noscript></div>
+    <div id="projectPage"><div class="case-loading" role="status"><span class="sr-only">Loading case study</span><i class="bone"></i><i class="bone thin short"></i><i class="bone cover"></i></div><noscript><p>This page needs JavaScript. <a href="index.html#projects">See all projects</a>.</p></noscript></div>
   </main>
   <footer class="footer"><div class="container"><div class="foot-end"><p>&copy; Pulasani Navaroj Reddy &middot; Hand-built in Hyderabad</p></div></div></footer>
   <dialog class="cert-dialog" id="shotDialog" aria-labelledby="shotTitle">
@@ -32,7 +34,6 @@
       <div class="cert-frame" id="shotFrame"></div>
     </div>
   </dialog>
-  <script src="site-config.js"></script>
   <script src="project.js"></script>
   <script src="content.js"></script>
   <script src="water.js"></script>

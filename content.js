@@ -1,9 +1,11 @@
-/* Shows the content saved in the admin page. The pages already hold a full copy,
-   so if the database is empty, slow or offline, visitors still see everything. */
+/* Shows the content saved in the admin page. load.js hides the copy written in the page
+   and asks the database. Without an answer, returning visitors see the last content this
+   browser saved, and everyone else sees a short message. */
 (() => {
   const db = window.SITE_DB;
-  if (!db || !db.url || !db.key) return;
+  if (!db || !db.url || !db.key || !window.siteContent) return;
   const CACHE = 'pnr_content_1';
+  const root = document.documentElement;
   const base = document.body.dataset.base || '';
 
   /* ---------- Small helpers ---------- */
@@ -146,6 +148,7 @@
     fill('education', '.timeline', data.education.map(school));
     fill('certificates', '.cert-grid', data.certificates.map(certificate));
     fill('hackathons', '.link-list', data.events.map(eventRow));
+    delete root.dataset.content; // Visible first, so the effects below can measure it.
     document.dispatchEvent(new Event('contentchange'));
   }
 
@@ -184,18 +187,29 @@
   let shown = '';
   function show(raw) {
     if (raw === shown) return;
+    const waited = Boolean(root.dataset.content);
     const data = JSON.parse(raw);
     if (!data || !data.profile) return;
     if (page) { if (!showProject(data, page)) return; } else showHome(data);
     shown = raw;
+    if (waited) {
+      delete root.dataset.content;
+      /* The sections were hidden when the browser looked for the one in the address. */
+      const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
+    }
   }
-  const failed = () => { if (page && !shown) page.querySelector('[role="status"]').textContent = 'This project could not be loaded. Go back to all projects.'; };
+  function failed() {
+    if (shown) return;
+    root.dataset.content = 'missing';
+    if (page) page.replaceChildren(el('div', { class: 'case-missing' },
+      el('h1', {}, 'Case study unavailable.'),
+      el('p', { class: 'section-intro' }, 'This project does not exist, or it could not be loaded right now.'),
+      el('a', { class: 'btn btn-quiet', href: 'index.html#projects' }, 'Back to projects')));
+  }
+  document.getElementById('tryAgain')?.addEventListener('click', () => location.reload());
   try { const saved = localStorage.getItem(CACHE); if (saved) show(saved); } catch { try { localStorage.removeItem(CACHE); } catch { /* storage is blocked */ } }
-  const stop = new AbortController();
-  const timer = setTimeout(() => stop.abort(), 8000);
-  fetch(`${db.url}/rest/v1/rpc/get_portfolio`, { headers: { apikey: db.key }, signal: stop.signal })
-    .then(response => { if (!response.ok) throw new Error(response.status); return response.text(); })
+  window.siteContent
     .then(raw => { show(raw); if (shown === raw) try { localStorage.setItem(CACHE, raw); } catch { /* storage is blocked */ } failed(); })
-    .catch(failed)
-    .finally(() => clearTimeout(timer));
+    .catch(failed);
 })();

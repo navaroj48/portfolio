@@ -37,6 +37,8 @@
   }
   </script>
   <link rel="preload" href="src/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="site-config.js"></script>
+  <script src="load.js"></script>
   <link rel="stylesheet" href="styles.css" />
   <noscript><style>.contact-form { display: none; }</style></noscript>
 </head>
@@ -68,6 +70,9 @@
     </nav>
   </header>
   <main id="main" tabindex="-1">
+    <!-- Shown while the database answers, and when it does not. Everything below it waits for the database. -->
+    <div class="site-loading hero container" role="status"><span class="sr-only">Loading portfolio</span><i class="bone disc-bone"></i><div><i class="bone"></i><i class="bone"></i><i class="bone thin"></i><i class="bone thin"></i><i class="bone thin short"></i><i class="bone round"></i></div></div>
+    <div class="site-missing container"><div class="glass"><p class="meta">Database connection required</p><h1>The portfolio could not be loaded</h1><p>The content comes from a database that is not answering right now. Please try again in a few minutes, or write to me.</p><div class="hero-actions"><button class="btn btn-primary" id="tryAgain" type="button">Try again</button><a class="btn btn-quiet" href="mailto:navarojreddy48@gmail.com">Email me</a></div></div></div>
     <section class="hero container" id="top" aria-labelledby="hero-title">
       <div class="portrait" id="portrait">
         <span class="disc"></span>
@@ -283,7 +288,6 @@
     </div>
   </dialog>
 
-  <script src="site-config.js"></script>
   <script src="water.js"></script>
   <script src="script.js"></script>
   <script src="content.js"></script>
