@@ -440,7 +440,7 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
   "gallery": [
    "src/assets/project-shots/samvahi-screens.webp | Settings in the dark theme, and the home screen in the light theme. The amounts are samples."
   ],
-  "live_url": "https://navarojreddy48.github.io/samvahi/",
+  "live_url": "https://github.com/navarojreddy48/samvahi/releases/download/v0.1.0/samvahi-0.1.0.apk",
   "logo_url": "src/assets/project-logos/samvahi.svg",
   "overview": [
    "Money between friends and family usually lives in chat messages and memory. Samvahi keeps it in one place and answers five questions: what is mine, what I’m holding for others, what others hold for me, what I owe and what I’m owed.",
@@ -470,7 +470,7 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
   "facts": [
    "Date: Dec 2026",
    "Type: Android app",
-   "Runs on: Android 8 or later",
+   "Runs on: Android 8 or later, for adults",
    "Status: Version 0.1.0, free release"
   ],
   "architecture_intro": "Private records stay on the phone. Shared money lives on a server that checks every change, and the app can only read those tables.",
