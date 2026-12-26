@@ -263,19 +263,22 @@
   }
 
   function showSignIn(note = '') {
-    const email = el('input', { id: 'email', type: 'email', autocomplete: 'username', required: true });
+    const email = el('input', { id: 'email', type: 'text', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', required: true });
     const password = el('input', { id: 'password', type: 'password', autocomplete: 'current-password', required: true });
     const problem = el('p', { class: 'error', role: 'alert' }, note);
     const submit = el('button', { class: 'btn btn-primary', type: 'submit' }, 'Sign in');
     app.replaceChildren(el('form', { class: 'sign-in glass', onsubmit: async event => {
       event.preventDefault(); submit.disabled = true; problem.textContent = '';
-      const { error } = await db.auth.signInWithPassword({ email: email.value.trim(), password: password.value });
+      /* Accounts are kept by email, so a username from site-config.js is swapped for its email first. */
+      const typed = email.value.trim();
+      const names = new Map(Object.entries(window.SITE_DB.usernames || {}));
+      const { error } = await db.auth.signInWithPassword({ email: names.get(typed.toLowerCase()) || typed, password: password.value });
       password.value = '';
-      if (error) problem.textContent = /invalid/i.test(error.message) ? 'That email and password do not match.' : error.message;
+      if (error) problem.textContent = /invalid|validate/i.test(error.message) ? 'That username or email and password do not match.' : error.message;
       else await start();
       submit.disabled = false;
     } }, el('h1', {}, 'Portfolio admin'),
-      el('div', { class: 'field' }, el('label', { for: 'email' }, 'Email'), email),
+      el('div', { class: 'field' }, el('label', { for: 'email' }, 'Username or email'), email),
       el('div', { class: 'field' }, el('label', { for: 'password' }, 'Password'), password), submit, problem));
   }
 

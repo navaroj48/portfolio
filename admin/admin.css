@@ -1,6 +1,6 @@
 /* Admin page. Colours, buttons and glass come from ../styles.css. */
 .admin main { padding: 32px 0 96px; }
-.admin h1 { font: 650 clamp(1.5rem, 3vw, 2rem)/1.2 var(--font-display); letter-spacing: -.026em; }
+.admin h1 { font: 400 clamp(1.5rem, 3vw, 2rem)/1.2 var(--font-display); letter-spacing: -.026em; }
 .admin .hint { color: var(--muted); font-size: var(--t-small); }
 .admin .error { color: #ffb3a8; }
 

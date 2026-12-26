@@ -23,6 +23,20 @@ the copy in the pages.
    Never use a secret or `service_role` key there.
 7. Publish the site, then sign in at `/admin/`.
 
+## Forgotten password
+
+The admin email is the address listed under **Authentication > Users**. Supabase's
+built-in email service only writes to members of the Supabase team, so reset the
+password from the dashboard:
+
+1. In **Authentication > Users**, delete the user, then add it again with the same
+   email and a new password, with **Auto Confirm User** ticked. This does not touch
+   your content or messages.
+2. Run the command from step 5 above again, because deleting the user also removes
+   its admin access.
+
+To change the username, edit `usernames` in `site-config.js`.
+
 ## Good to know
 
 - Free Supabase projects can be paused when unused. The site keeps working from

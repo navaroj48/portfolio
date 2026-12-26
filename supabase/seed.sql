@@ -143,7 +143,12 @@ select title, items, position, published from jsonb_populate_recordset(null::pub
    "OpenCV",
    "Grad-CAM",
    "SHAP",
-   "Agentic AI"
+   "Agentic AI",
+   "CNNs",
+   "NumPy",
+   "Pandas",
+   "Feature Engineering",
+   "Model Training & Evaluation"
   ],
   "position": 2,
   "published": true
@@ -165,7 +170,9 @@ select title, items, position, published from jsonb_populate_recordset(null::pub
    "Git",
    "GitHub",
    "Jupyter Notebook",
-   "Visual Studio Code"
+   "Visual Studio Code",
+   "Google Colab",
+   "AWS (basics)"
   ],
   "position": 4,
   "published": true
@@ -205,15 +212,15 @@ select title, organization, period, points, link_url, link_label, position, publ
  },
  {
   "title": "Virtual Intern - Infosys Springboard",
-  "organization": "Certificate",
+  "organization": "",
   "period": "Feb - Apr 2026",
   "points": [
    "Developed a full-stack fleet management platform with six modules: vehicles, drivers, trips, live tracking, traffic analytics and earnings.",
    "Connected the React frontend to a Spring Boot backend and MySQL database through REST APIs, with JWT sign-in and role-based access.",
    "Worked with React, Vite, Tailwind CSS, Java, Spring Boot and MySQL."
   ],
-  "link_url": "",
-  "link_label": "",
+  "link_url": "src/assets/certificates/infosys-springboard.webp",
+  "link_label": "View certificate",
   "position": 2,
   "published": true
  }
@@ -318,35 +325,35 @@ insert into public.events (title, description, image_url, position, published)
 select title, description, image_url, position, published from jsonb_populate_recordset(null::public.events, $content$[
  {
   "title": "Fire Flow",
-  "description": "Technical Event conducted by GDGC MLRIT",
+  "description": "Technical event by GDGC MLRIT. Solved timed technical challenges.",
   "image_url": "src/assets/certificates/fire-flow.webp",
   "position": 1,
   "published": true
  },
  {
   "title": "Code Battle 2K25",
-  "description": "National-Level Hackathon conducted at KLS VDIT",
+  "description": "National-level hackathon at KLS VDIT. Built and presented a technical solution against the clock.",
   "image_url": "src/assets/certificates/code-battle-2k25.webp",
   "position": 2,
   "published": true
  },
  {
   "title": "Hack with AI",
-  "description": "AI-focused hackathon conducted at KLH Hyderabad",
+  "description": "AI-focused hackathon at KLH Hyderabad. Applied AI and ML concepts to a real-world problem.",
   "image_url": "src/assets/certificates/hack-with-ai.webp",
   "position": 3,
   "published": true
  },
  {
   "title": "AWS Cloud Trek Workshop",
-  "description": "MLR Institute of Technology",
+  "description": "Workshop at MLR Institute of Technology. Hands-on exposure to AWS cloud deployment and scaling.",
   "image_url": "src/assets/certificates/aws-cloud-trek.webp",
   "position": 4,
   "published": true
  },
  {
   "title": "Google Cloud",
-  "description": "",
+  "description": "Learned to use Google Cloud's developer tools.",
   "image_url": "src/assets/certificates/google-cloud.webp",
   "position": 5,
   "published": true
