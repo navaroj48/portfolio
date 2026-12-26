@@ -60,6 +60,9 @@ To change the username, edit `usernames` in `site-config.js`.
 
 - Free Supabase projects can be paused when unused. New
   visitors then see "The portfolio could not be loaded" until you restore it.
+- `.github/workflows/database-check.yml` reads the content once a day, which helps
+  keep the project active, and fails if the database does not answer. GitHub turns
+  scheduled checks off in public repositories after 60 days without activity.
 - `index.html` still holds a written copy for search engines, link previews and
   visitors without JavaScript. Update it now and then so both match.
 - To show that copy to everyone again, remove `load.js` from the pages.

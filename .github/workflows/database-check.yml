@@ -1,0 +1,38 @@
+# Reads the portfolio content from Supabase once a day, the same way a visitor's
+# browser does. This keeps the free project active and fails when it does not answer.
+# It uses the address and publishable key from site-config.js, so it needs no secrets.
+name: Daily database check
+
+on:
+  schedule:
+    - cron: '23 3 * * *' # 08:53 in India
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ask the database for the portfolio
+        run: |
+          site=https://navaroj.netlify.app/site-config.js
+          for try in 1 2 3; do
+            config=$(curl -fsS -m 30 "$site") || config=
+            url=$(grep -oE 'https://[a-z0-9]+\.supabase\.co' <<< "$config" | head -n 1) || url=
+            key=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]+' <<< "$config" | head -n 1) || key=
+            if [ -z "$url" ] || [ -z "$key" ]; then
+              problem="The website settings could not be read. Check that $site opens."
+            elif answer=$(curl -fsS -m 30 -H "apikey: $key" "$url/rest/v1/rpc/get_portfolio") \
+              && grep -qE '"profile": ?\{' <<< "$answer" && grep -qE '"slug": ?"' <<< "$answer"; then
+              echo "The database answered with $(grep -oE '"slug": ?"' <<< "$answer" | wc -l) projects."
+              exit 0
+            else
+              problem="The portfolio database is not answering. It may be paused: open https://supabase.com/dashboard and restore portfolio-mumbai."
+            fi
+            echo "Try $try: $problem"
+            [ "$try" = 3 ] || sleep "${WAIT:-60}"
+          done
+          echo "::error::$problem"
+          exit 1
