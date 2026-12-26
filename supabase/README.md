@@ -23,6 +23,12 @@ the copy in the pages.
    Never use a secret or `service_role` key there.
 7. Publish the site, then sign in at `/admin/`.
 
+## Change the password
+
+Open **Password** in the admin page. It asks for the current password, then signs
+out every other device. Do not delete the user to change its password, because
+that also removes its admin access.
+
 ## Forgotten password
 
 The admin email is the address listed under **Authentication > Users**. Supabase's

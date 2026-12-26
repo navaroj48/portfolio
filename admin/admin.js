@@ -234,6 +234,48 @@
     await countUnread();
   }
 
+  /* The current password is checked first, so an admin page left open is not enough to change it. */
+  async function showPassword() {
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) return showSignIn('You were signed out. Sign in again.');
+    const email = session.user.email;
+    const secret = (id, name, use) => {
+      const input = el('input', { id, type: 'password', autocomplete: use, required: true, 'aria-describedby': id === 'pw-new' ? 'pw-hint' : undefined });
+      return [input, el('div', { class: 'field' }, el('label', { for: id }, name), input, id === 'pw-new' && el('p', { class: 'hint', id: 'pw-hint' }, 'At least 8 characters. Use one that you have not used anywhere else.'))];
+    };
+    const [now, nowRow] = secret('pw-now', 'Current password', 'current-password');
+    const [next, nextRow] = secret('pw-new', 'New password', 'new-password');
+    const [again, againRow] = secret('pw-again', 'New password again', 'new-password');
+    const all = [now, next, again];
+    const see = el('input', { type: 'checkbox', onchange: () => all.forEach(input => { input.type = see.checked ? 'text' : 'password'; }) });
+    const problem = el('p', { class: 'error', role: 'alert' });
+    const submit = el('button', { class: 'btn btn-primary', type: 'submit' }, 'Change password');
+    const offline = error => !error.status || error.status >= 500;
+    const unsure = 'The database stopped answering, so the password may or may not have changed. Sign out, then see which one works.';
+    const stop = (text, input) => { problem.textContent = text; input.focus(); };
+    draw(head('Password'), el('form', { class: 'password-form', onsubmit: async event => {
+      event.preventDefault(); problem.textContent = '';
+      if (next.value.length < 8) return stop('The new password needs at least 8 characters.', next);
+      if (next.value !== again.value) return stop('The two new passwords are not the same.', again);
+      if (next.value === now.value) return stop('The new password is the same as the current one.', next);
+      submit.disabled = true;
+      try {
+        const check = await db.auth.signInWithPassword({ email, password: now.value });
+        if (check.error) return stop(offline(check.error) ? 'The database could not be reached. Your password has not changed.' : /invalid/i.test(check.error.message) ? 'The current password is not right.' : check.error.message, now);
+        const { error } = await db.auth.updateUser({ password: next.value, current_password: now.value });
+        if (error) return stop(offline(error) ? unsure : error.message, next);
+        const others = await db.auth.signOut({ scope: 'others' });
+        event.target.reset(); all.forEach(input => { input.type = 'password'; });
+        toast(others.error ? 'Password changed. Other devices may still be signed in.' : 'Password changed. Other devices are signed out.');
+      } catch { problem.textContent = unsure; }
+      finally { submit.disabled = false; }
+    } },
+      el('p', { class: 'hint' }, `For ${email}. You stay signed in here.`),
+      el('input', { type: 'text', autocomplete: 'username', value: email, readOnly: true, hidden: true }),
+      nowRow, nextRow, againRow,
+      el('div', { class: 'checks' }, el('label', {}, see, 'Show passwords')), submit, problem));
+  }
+
   async function backup() {
     const copy = { saved_at: new Date().toISOString() };
     for (const table of ['profile', ...Object.keys(LISTS)]) copy[table] = await ask(db.from(table).select('*'));
@@ -245,7 +287,7 @@
   function showAdmin() {
     badge = el('span', { class: 'count', hidden: true });
     pane = el('section', { class: 'pane glass' });
-    const screens = [['Profile', showProfile], ...Object.entries(LISTS).map(([table, list]) => [list.title, () => showList(table)]), ['Messages', showMessages]];
+    const screens = [['Profile', showProfile], ...Object.entries(LISTS).map(([table, list]) => [list.title, () => showList(table)]), ['Messages', showMessages], ['Password', showPassword]];
     const open = async i => {
       if (!mayLeave()) return;
       dirty = false;
