@@ -1,4 +1,4 @@
-/* Case study pages: screenshots open in a popup. Without script, each link opens the image itself. */
+/* Project overview pages: screenshots open in a popup. Without script, each link opens the image itself. */
 const shotDialog = document.getElementById('shotDialog');
 if (shotDialog.showModal) {
   const frame = document.getElementById('shotFrame');

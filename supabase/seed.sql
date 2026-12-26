@@ -1,4 +1,4 @@
--- The website content, including the case studies, as it was on 26 December 2026.
+-- The website content, including the project overviews, as it was on 26 December 2026.
 -- Run once, after setup.sql.
 
 begin;
@@ -633,7 +633,7 @@ select title, period, points, link_url, position, published, link_label, organiz
   "link_url": "projects/shopdesk.html",
   "position": 1,
   "published": true,
-  "link_label": "Read the case study",
+  "link_label": "View project overview",
   "organization": "Billing software for a farm supplies shop"
  },
  {

@@ -74,7 +74,7 @@
       el('h3', {}, el('a', { href: page }, project.title)),
       about && el('p', {}, about), tech && el('p', { class: 'tech' }, tech),
       el('div', { class: 'project-links' },
-        el('a', { class: 'text-link', href: page, 'aria-label': `Read the case study, ${project.title}` }, 'Read the case study', icon()),
+        el('a', { class: 'text-link', href: page, 'aria-label': `View project overview, ${project.title}` }, 'View project overview', icon()),
         more(/github\.io\/|\/releases\//.test(live) ? 'Download' : 'Live demo', live), more('GitHub', safe(project.github_url)))
     ].filter(Boolean);
     const data = { category: project.categories.join(' ') };
@@ -156,7 +156,7 @@
     document.dispatchEvent(new Event('contentchange'));
   }
 
-  /* ---------- Case study pages: projects/name.html, or project.html?p=name ---------- */
+  /* ---------- Project overview pages: projects/name.html, or project.html?p=name ---------- */
   function section(title, id, content, wide) {
     return content && el('section', { class: wide ? 'case-section case-wide' : 'case-section', 'aria-labelledby': id }, el('h2', { id }, title), content);
   }
@@ -199,7 +199,7 @@
     const heading = (project.gallery.find(line => line.startsWith('#')) || '').slice(1).trim();
     const chips = items => el('ul', { class: 'chips' }, items.map(item => el('li', {}, item)));
     const download = live && liveLabel !== 'Live demo';
-    document.title = `${project.title} case study | Navaroj Reddy`;
+    document.title = `${project.title} project overview | Navaroj Reddy`;
     text('#shotTitle', project.title);
     target.replaceChildren(
       el('header', { class: 'case-hero' },
@@ -246,7 +246,7 @@
     if (shown) return;
     root.dataset.content = 'missing';
     if (page) page.replaceChildren(el('div', { class: 'case-missing' },
-      el('h1', {}, 'Case study unavailable.'),
+      el('h1', {}, 'Project overview unavailable.'),
       el('p', { class: 'section-intro' }, 'This project does not exist, or it could not be loaded right now.'),
       el('a', { class: 'btn btn-quiet', href: `${base}index.html#projects` }, 'Back to projects')));
   }

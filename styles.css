@@ -1,7 +1,7 @@
 /* Navaroj Reddy portfolio. Plain CSS, no dependencies.
    1 Tokens  2 Base  3 Components  4 Header  5 Hero  6 Projects
    7 About, skills, timeline, lists  8 Contact, footer  9 Motion
-   10 Responsive  11 Preferences. Case study pages are in 6. */
+   10 Responsive  11 Preferences. Project overview pages are in 6. */
 
 /* ---------- 1 Tokens ---------- */
 /* Both fonts are free under the SIL Open Font License (src/assets/fonts/LICENSES.txt). */
@@ -220,7 +220,7 @@ main:focus { outline: none; }
   .project-card h3 a:hover, .project-mini h3 a:hover { color: #c9cad2; }
 }
 
-/* Case study pages (projects/*.html) */
+/* Project overview pages (projects/*.html) */
 .case { padding-top: clamp(48px, 7vw, 88px); }
 .back-link .ico { transform: none !important; }
 .case-hero .proj-logo { width: 64px; height: 64px; border-radius: 17px; }

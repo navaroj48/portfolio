@@ -66,7 +66,7 @@ To change the username, edit `usernames` in `site-config.js`.
 - `index.html` still holds a written copy for search engines, link previews and
   visitors without JavaScript. Update it now and then so both match.
 - To show that copy to everyone again, remove `load.js` from the pages.
-- Case studies come from the database too. The first eight keep their addresses in
+- Project overviews come from the database too. The first eight keep their addresses in
   `projects/`; new projects get a page at `project.html?p=address-name`. The text
   written in `projects/*.html` is only for search engines and link previews.
 - Everyone can read published content. Only people in `private.admins` can change

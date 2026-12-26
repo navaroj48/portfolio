@@ -28,7 +28,7 @@ This portfolio showcases end-to-end projects spanning **Machine Learning, Comput
 | Project | Tech Stack | Highlights | Links |
 | :--- | :--- | :--- | :--- |
 | **NeuroInsight** | React, TypeScript, FastAPI, PyTorch, TensorFlow, Grad-CAM, SHAP | Explainable multimodal AI system that places a person into CN, MCI or AD from 3D MRI, amyloid PET (18F-AV45) and clinical data. Correct for 173 of 203 held-out participants (85.2%); a separate CN vs AD model without cognitive tests was correct for 74 of 82 (90.2%). | [Repo](https://github.com/navarojreddy48/NeuroInsight) |
-| **ShopDesk** | Electron, React, TypeScript, SQLite, Tailwind CSS | Freelance Windows billing software for farm supplies shops: GST invoices, stock by batch and expiry, customer dues, encrypted backups and offline records. In use at a shop. | [Repo](https://github.com/navarojreddy48/ShopDesk) · [Case study](https://navaroj.netlify.app/projects/shopdesk.html) |
+| **ShopDesk** | Electron, React, TypeScript, SQLite, Tailwind CSS | Freelance Windows billing software for farm supplies shops: GST invoices, stock by batch and expiry, customer dues, encrypted backups and offline records. In use at a shop. | [Repo](https://github.com/navarojreddy48/ShopDesk) · [Project overview](https://navaroj.netlify.app/projects/shopdesk.html) |
 | **Cotton Leaf Disease Prediction** | Python, OpenCV, Flask | Computer vision app that measures leaf damage from color and shape, and outlines signs of disease on the photo. | [Repo](https://github.com/navarojreddy48/CottoVision) · [Demo](https://cotton-leaf-disease-prediction-with.onrender.com/) |
 | **Hostel Connect** | React, Flask, MySQL, Agentic AI | Comprehensive operations platform featuring 5 role-based dashboards (Admin, Warden, Student, Security, Technician) with an agentic monitoring layer for automated alerts. | [Repo](https://github.com/navarojreddy48/HostelConnect) · [Demo](https://hostelconnect.site/) |
 | **NeuroFleetX** | React, Java Spring Boot, MySQL, Vite | Team project (my role: frontend and database management). Urban fleet operations platform with simulated vehicle tracking, traffic views and separate admin, manager, driver and customer portals. | [Repo](https://github.com/navarojreddy48/NeuroFleetX) |
@@ -54,8 +54,8 @@ portfolio/
 ├── index.html                 # Main portfolio HTML with semantic markup
 ├── styles.css                 # Responsive styling, design tokens & animations
 ├── script.js                  # Navigation, filter logic, GitHub API integration
-├── project.js                 # Screenshot popup for the case study pages
-├── projects/                  # One case study page per project
+├── project.js                 # Screenshot popup for the project overview pages
+├── projects/                  # One project overview page per project
 ├── 404.html                   # Shown for addresses that do not exist
 ├── robots.txt, sitemap.xml    # Help search engines find every page
 ├── Navaroj-Reddy-Resume.pdf   # Downloadable resume
@@ -68,9 +68,9 @@ portfolio/
         ├── branding/          # Custom SVG logos & monogram marks
         ├── certificates/      # Certificate images and badge
         ├── resume/            # Resume page images for the popup
-        ├── hero/              # Portrait, plus the leaf photos used by the Cotton Leaf case study
+        ├── hero/              # Portrait, plus the leaf photos used by the Cotton Leaf project overview
         ├── project-covers/    # Main image for each project
-        ├── project-shots/     # Extra screenshots for the case studies
+        ├── project-shots/     # Extra screenshots for the project overviews
         └── project-logos/     # Vector logos for individual projects
 ```
 
