@@ -498,7 +498,10 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
    "Tampering is detected: Files that were changed or damaged are refused instead of being shown.",
    "Tested: More than 160 automated tests cover the app, and its encryption comes from Google Tink and Bouncy Castle."
   ],
-  "gallery": [],
+  "gallery": [
+   "src/assets/project-shots/aegisvault-setup.webp | The welcome screen, and choosing how a new vault is protected.",
+   "src/assets/project-shots/aegisvault-inside.webp | Documents in the Blackbox vault, and its settings. The files are samples."
+  ],
   "live_url": "https://github.com/navarojreddy48/AegisVault/releases/latest",
   "logo_url": "src/assets/project-logos/aegisvault.webp",
   "overview": [
@@ -524,7 +527,7 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
   "github_url": "https://github.com/navarojreddy48/AegisVault",
   "card_text": "An offline, encrypted vault for notes, photos, documents and videos.",
   "card_tech": "Kotlin · Jetpack Compose · Google Tink · Argon2id",
-  "cover_alt": "AegisVault shield and padlock logo",
+  "cover_alt": "AegisVault unlock screen, and the Blackbox vault home with notes, images, documents and videos",
   "facts": [
    "Date: Dec 2026",
    "Type: Android app",
