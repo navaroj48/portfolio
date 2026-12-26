@@ -201,7 +201,8 @@ if (certDialog.showModal) {
 }
 
 /* ---------- Contact form ----------
-   With a database the message is saved for the admin page. Without one, or if sending fails, it is written in the visitor's own email app. */
+   With a database the message is saved for the admin page, and Netlify Forms emails a copy with the visitor as Reply-to.
+   Without a database it is written in the visitor's own email app. */
 const siteDb = window.SITE_DB?.url && window.SITE_DB.key ? window.SITE_DB : null;
 const contactForm = $('contactForm'), formNote = $('formNote');
 const myEmail = () => document.querySelector('.contact-email').textContent;
@@ -209,6 +210,8 @@ function writeEmail({ name, subject, message }) {
   const body = `${message}\n\n${name}`;
   location.href = `mailto:${myEmail()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+const saveMessage = fields => fetch(`${siteDb.url}/rest/v1/messages`, { method: 'POST', headers: { apikey: siteDb.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(fields), signal: AbortSignal.timeout(12000) });
+const emailMessage = fields => fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ 'form-name': 'contact', website: '', ...fields }), signal: AbortSignal.timeout(12000) });
 if (siteDb) {
   $('replyField').hidden = false;
   $('cEmail').disabled = false;
@@ -217,7 +220,9 @@ if (siteDb) {
 }
 contactForm.addEventListener('submit', async event => {
   event.preventDefault();
-  const { website, ...fields } = Object.fromEntries(new FormData(contactForm));
+  /* Netlify adds its own hidden field to the form, so the wanted fields are picked by name. */
+  const { website, name, email, subject, message } = Object.fromEntries(new FormData(contactForm));
+  const fields = { name, email, subject, message };
   if (!siteDb) {
     writeEmail(fields);
     formNote.textContent = `Your email app should now be open with the message. If nothing opened, write to ${myEmail()}.`;
@@ -229,8 +234,11 @@ contactForm.addEventListener('submit', async event => {
   try {
     /* People never see the website field, so only bots fill it in. */
     if (!website) {
-      const response = await fetch(`${siteDb.url}/rest/v1/messages`, { method: 'POST', headers: { apikey: siteDb.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(fields), signal: AbortSignal.timeout(12000) });
-      if (!response.ok) throw new Error(response.status);
+      const saved = await saveMessage(fields).catch(() => null);
+      /* A 4xx answer means the message was refused, for example by the spam limit, so it is not emailed either. */
+      if (saved && saved.status >= 400 && saved.status < 500) throw new Error(saved.status);
+      const emailed = await emailMessage(fields).catch(() => null);
+      if (!saved?.ok && !emailed?.ok) throw new Error('not sent');
     }
     contactForm.reset();
     formNote.textContent = 'Thank you. Your message was sent.';

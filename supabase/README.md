@@ -23,6 +23,18 @@ the copy in the pages.
    Never use a secret or `service_role` key there.
 7. Publish the site, then sign in at `/admin/`.
 
+## Contact messages by email
+
+Each message is saved for the admin page and also sent to Netlify Forms, which
+emails it with the visitor as Reply-to. In Netlify, open the site and:
+
+1. **Forms**: choose **Enable form detection**, then deploy the site again.
+2. **Forms > Submission notifications**: add an **Email notification** for the
+   `contact` form with the address that should receive messages.
+
+If the email does not arrive, look in the spam folder and in Netlify's spam
+submissions. The message is still in the admin page.
+
 ## Change the password
 
 Open **Password** in the admin page. It asks for the current password, then signs
