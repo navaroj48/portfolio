@@ -7,7 +7,8 @@ saved, and new visitors see a short message with a "Try again" button.
 
 ## Set up (once)
 
-1. Create a project at https://supabase.com/dashboard. Keep the database password private.
+1. Create a project at https://supabase.com/dashboard in the region closest to your visitors
+   (South Asia, Mumbai). The region cannot be changed later. Keep the database password private.
 2. Open **SQL Editor**, paste all of `setup.sql` and run it. Do the same with `seed.sql`.
 3. Under **Authentication**, turn off new user sign-ups in the sign-in settings.
 4. In **Authentication > Users**, add one user with your email and a strong password, and mark the email as confirmed.
@@ -61,9 +62,10 @@ To change the username, edit `usernames` in `site-config.js`.
   visitors then see "The portfolio could not be loaded" until you restore it.
 - `index.html` still holds a written copy for search engines, link previews and
   visitors without JavaScript. Update it now and then so both match.
-- To show that copy to everyone again, remove `load.js` from `index.html`.
-- The first six projects keep their own designed case study pages in `projects/`.
-  New projects get a page at `project.html?p=address-name`.
+- To show that copy to everyone again, remove `load.js` from the pages.
+- Case studies come from the database too. The first eight keep their addresses in
+  `projects/`; new projects get a page at `project.html?p=address-name`. The text
+  written in `projects/*.html` is only for search engines and link previews.
 - Everyone can read published content. Only people in `private.admins` can change
   content or read messages. The rules are in `setup.sql`.
 - `admin/vendor/` holds supabase-js 2.121.0 (MIT licence).

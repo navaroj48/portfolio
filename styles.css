@@ -529,10 +529,11 @@ html:has(.cert-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .waiting { opacity: 1; transform: none; }
 }
 /* ---------- Waiting for the database ---------- */
-.site-loading, .site-missing { display: none; }
+.site-loading, .site-missing, .case > .case-loading { display: none; }
+[data-content="loading"] .case > .case-loading { display: block; }
 [data-content="loading"] .site-loading { display: grid; }
 [data-content="missing"] .site-missing { display: grid; }
-[data-content] :is(main > :not(.site-loading, .site-missing, #projectPage), .footer, .nav-links, .menu-btn) { display: none; }
+[data-content] :is(main > :not(.site-loading, .site-missing, .case-loading, .case-missing, #projectPage), .footer, .nav-links, .menu-btn) { display: none; }
 .site-loading, .case-loading { animation: bones-in .3s .15s both; }
 .bone { display: block; width: 78%; height: clamp(48px, 8vw, 92px); border-radius: 22px; background: rgb(255 255 255 / .11); animation: bone 1.8s ease-in-out infinite; }
 .bone + .bone { margin-top: 18px; }

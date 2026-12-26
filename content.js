@@ -4,7 +4,7 @@
 (() => {
   const db = window.SITE_DB;
   if (!db || !db.url || !db.key || !window.siteContent) return;
-  const CACHE = 'pnr_content_1';
+  const CACHE = 'pnr_content_2';
   const root = document.documentElement;
   const base = document.body.dataset.base || '';
 
@@ -41,30 +41,31 @@
     return at < 0 ? [line.trim(), ''] : [line.slice(0, at).trim(), line.slice(at + 1).trim()];
   }
 
+  /* "Group: one, two" becomes a named group. A line without a colon is one technology. */
+  function stackGroup(line) {
+    const [name, items] = split(line);
+    return items ? [name, items.split(',').map(item => item.trim()).filter(Boolean)] : ['', [name]];
+  }
+  /* **Words** become bold. */
+  const rich = line => line.split(/\*\*(.+?)\*\*/).map((part, i) => i % 2 ? el('strong', {}, part) : part);
+  const small = url => /^src\/assets\/project-covers\/[\w-]+\.webp$/.test(url) && base + url.replace('.webp', '-720.webp');
+
   /* ---------- Home page ---------- */
   const two = number => String(number).padStart(2, '0');
   const $ = selector => document.querySelector(selector);
   const text = (selector, value) => { const node = $(selector); if (node && value) node.textContent = value; };
 
-  /* The database has no short text for the projects written into this site, so theirs is read from the page itself. */
-  /* Matched by file name only, because Netlify serves "projects/name.html" links as "/projects/name". */
-  const nameOf = link => link.split('/').pop().replace(/\.html$/, '');
-  const written = {};
-  document.querySelectorAll('.project-mini').forEach(card => {
-    const [about, tech] = card.querySelectorAll('p:not(.meta)');
-    written[nameOf(card.querySelector('h3 a').getAttribute('href'))] = { about: about.textContent, tech: tech.textContent };
-  });
   const LEADS = 3;
   /* Every project has a compact card. The first three also get a large row. */
   function projectCard(project, lead, i, count) {
     const page = safe(project.page_url) || `${base}project.html?p=${encodeURIComponent(project.slug)}`;
     const cover = safe(project.cover_url), live = safe(project.live_url);
-    const small = /^src\/assets\/project-covers\/[\w-]+\.webp$/.test(project.cover_url) && project.cover_url.replace('.webp', '-720.webp');
-    const known = written[nameOf(page)] || {};
-    const about = project.subtitle || known.about, tech = project.stack.length ? project.stack.slice(0, 6).join(' \u00b7 ') : known.tech;
+    const less = small(project.cover_url);
+    const about = project.card_text || project.subtitle;
+    const tech = project.card_tech || project.stack.flatMap(line => stackGroup(line)[1]).slice(0, 6).join(' \u00b7 ');
     const more = (label, url) => url && el('a', { class: 'text-link', href: url, target: '_blank', rel: 'noreferrer', 'aria-label': `${label}, ${project.title}` }, label, icon());
     const picture = el('a', { class: lead ? 'project-visual frame' : 'frame', href: page, tabindex: '-1', 'aria-hidden': 'true' },
-      el('span', {}, cover && el('img', { src: cover, srcset: small && `${small} 720w, ${cover} 1280w`, sizes: small && `(max-width: 860px) calc(100vw - 40px), ${lead ? 768 : 526}px`, alt: '', loading: 'lazy' })));
+      el('span', {}, cover && el('img', { src: cover, srcset: less && `${less} 720w, ${cover} 1280w`, sizes: less && `(max-width: 860px) calc(100vw - 40px), ${lead ? 768 : 526}px`, alt: '', loading: 'lazy' })));
     const words = [
       el('p', { class: 'meta' }, live && el('i', { class: 'led', 'aria-hidden': 'true' }), project.meta),
       el('h3', {}, el('a', { href: page }, project.title)),
@@ -152,38 +153,77 @@
     document.dispatchEvent(new Event('contentchange'));
   }
 
-  /* ---------- Project page: project.html?p=name ---------- */
+  /* ---------- Case study pages: projects/name.html, or project.html?p=name ---------- */
   function section(title, id, content, wide) {
     return content && el('section', { class: wide ? 'case-section case-wide' : 'case-section', 'aria-labelledby': id }, el('h2', { id }, title), content);
   }
+  /* "Layer: part = what it does | part" lines. A line starting with # begins another diagram. */
+  function diagrams(lines, title) {
+    const nodes = [];
+    let list;
+    const begin = label => { list = el('ol', { class: 'arch', 'aria-label': label }); };
+    for (const line of lines) {
+      if (line.startsWith('#')) {
+        const heading = line.slice(1).trim();
+        nodes.push(el('h3', { class: 'case-sub' }, heading));
+        begin(heading); nodes.push(list);
+        continue;
+      }
+      if (!list) { begin(`${title} architecture, from top to bottom`); nodes.push(list); }
+      const [layer, parts] = split(line);
+      list.append(el('li', {}, el('p', { class: 'arch-label' }, layer), el('ul', {}, parts.split('|').filter(part => part.trim()).map(part => {
+        const at = part.indexOf(' = ');
+        return el('li', {}, el('b', {}, (at < 0 ? part : part.slice(0, at)).trim()), at > 0 && el('span', {}, part.slice(at + 3).trim()));
+      }))));
+    }
+    return nodes;
+  }
+  const titled = lines => lines.map(line => { const [title, more] = split(line); return el('li', {}, el('h3', {}, title), more && el('p', {}, more)); });
   function showProject(data, target) {
-    const slug = new URLSearchParams(location.search).get('p');
-    const project = data.projects.find(item => item.slug === slug);
-    if (!project) return false;
-    const live = safe(project.live_url), github = safe(project.github_url), cover = safe(project.cover_url);
-    const link = (label, url, style) => url && el('a', { class: `btn ${style}`, href: url, target: '_blank', rel: 'noreferrer' }, label, icon());
-    const picture = (url, caption) => el('a', { href: url, 'data-shot': '' }, el('img', { src: url, alt: caption, loading: 'lazy' }));
-    document.title = `${project.title} | Navaroj Reddy`;
+    const slug = document.body.dataset.project || new URLSearchParams(location.search).get('p');
+    const at = data.projects.findIndex(item => item.slug === slug);
+    if (at < 0) return false;
+    const project = data.projects[at], next = data.projects[(at + 1) % data.projects.length];
+    const live = safe(project.live_url), github = safe(project.github_url), cover = safe(project.cover_url), less = small(project.cover_url);
+    const liveLabel = /\/releases\//.test(live) ? 'Download the app' : /github\.io\//.test(live) ? 'Download page' : 'Live demo';
+    const link = (label, url, style) => url && el('a', { class: `btn ${style}`, href: url, target: '_blank', rel: 'noreferrer', 'aria-label': `${label}, ${project.title}` }, label, icon());
+    const shot = (line, i) => {
+      const bar = line.indexOf('|'), url = safe(bar < 0 ? line : line.slice(0, bar)), caption = bar < 0 ? '' : line.slice(bar + 1).trim();
+      return url && el('figure', {}, el('a', { href: url, 'data-shot': '' }, el('img', { src: url, alt: caption || `${project.title}, screen ${i + 1}`, loading: 'lazy' })), caption && el('figcaption', {}, caption));
+    };
+    const groups = project.stack.map(stackGroup);
+    const shots = project.gallery.filter(line => !line.startsWith('#'));
+    const heading = (project.gallery.find(line => line.startsWith('#')) || '').slice(1).trim();
+    const chips = items => el('ul', { class: 'chips' }, items.map(item => el('li', {}, item)));
+    const download = live && liveLabel !== 'Live demo';
+    document.title = `${project.title} case study | Navaroj Reddy`;
     text('#shotTitle', project.title);
     target.replaceChildren(
       el('header', { class: 'case-hero' },
         safe(project.logo_url) && el('img', { class: 'proj-logo', src: safe(project.logo_url), alt: '', width: 64, height: 64 }),
         el('h1', {}, project.title),
         el('p', { class: 'section-intro' }, project.subtitle || project.meta),
-        (live || github) && el('div', { class: 'hero-actions' }, link('Live demo', live, 'btn-primary'), link('GitHub repository', github, live ? 'btn-quiet' : 'btn-primary')),
-        cover && el('a', { class: 'case-cover', href: cover, 'data-shot': '' }, el('img', { src: cover, alt: `${project.title} preview` }))),
+        (live || github) && el('div', { class: 'hero-actions' }, link(liveLabel, live, 'btn-primary'), link('GitHub repository', github, live ? 'btn-quiet' : 'btn-primary')),
+        project.facts.length > 0 && el('dl', { class: 'case-facts' }, project.facts.map(line => { const [name, value] = split(line); return el('div', {}, el('dt', {}, name), el('dd', {}, value)); })),
+        cover && el('a', { class: 'case-cover', href: cover, 'data-shot': '' }, el('img', { src: cover, srcset: less && `${less} 720w, ${cover} 1280w`, sizes: less && '(max-width: 1160px) calc(100vw - 40px), 1160px', alt: project.cover_alt || `${project.title} preview`, fetchpriority: 'high' }))),
       ...[
-        section('Overview', 'overview', project.overview.length > 0 && el('div', { class: 'case-copy' }, paragraphs(project.overview))),
-        section('Workflow', 'workflow', project.workflow.length > 0 && el('ol', { class: 'steps' }, project.workflow.map(line => { const [title, more] = split(line); return el('li', {}, el('h3', {}, title), more && el('p', {}, more)); }))),
-        section('Key details', 'details', project.details.length > 0 && el('ul', { class: 'case-feats' }, project.details.map(line => { const [title, more] = split(line); return el('li', {}, el('h3', {}, title), more && el('p', {}, more)); }))),
-        section('Tech stack', 'stack', project.stack.length > 0 && el('ul', { class: 'chips' }, project.stack.map(item => el('li', {}, item)))),
-        section('Screens', 'screens', project.gallery.length > 0 && el('div', { class: 'case-shots' }, project.gallery.map((url, i) => safe(url) && el('figure', {}, picture(safe(url), `${project.title}, screen ${i + 1}`)))), true)
+        section('Overview', 'overview', project.overview.length > 0 && el('div', { class: 'case-copy' }, project.overview.map(line => el('p', {}, rich(line))))),
+        section('Architecture', 'architecture', project.architecture.length > 0 && el('div', {}, project.architecture_intro && el('p', { class: 'case-lead' }, project.architecture_intro), diagrams(project.architecture, project.title))),
+        section('Workflow', 'workflow', project.workflow.length > 0 && el('ol', { class: 'steps' }, titled(project.workflow))),
+        section('Key details', 'details', project.details.length > 0 && el('ul', { class: 'case-feats' }, titled(project.details))),
+        section('Tech stack', 'stack', groups.length > 0 && (groups.every(([name]) => !name)
+          ? chips(groups.flatMap(([, items]) => items))
+          : el('dl', { class: 'case-stack' }, groups.map(([name, items]) => el('div', {}, el('dt', {}, name || 'Other'), el('dd', {}, chips(items))))))),
+        section(heading || 'Screens', 'screens', shots.length > 0 && el('div', { class: 'case-shots' }, shots.map(shot)), true),
+        github && el('section', { class: 'case-end glass', 'aria-labelledby': 'code' }, el('h2', { id: 'code' }, 'See how it\u2019s built'), el('p', {}, 'The full source code is on GitHub.'),
+          el('div', { class: 'hero-actions' }, download ? [link(liveLabel, live, 'btn-primary'), link('GitHub repository', github, 'btn-quiet')] : [link('GitHub repository', github, 'btn-primary'), link(liveLabel, live, 'btn-quiet')])),
+        next !== project && el('a', { class: 'case-next', href: safe(next.page_url) || `${base}project.html?p=${encodeURIComponent(next.slug)}` }, el('span', {}, 'Next project'), el('b', {}, next.title))
       ].filter(Boolean));
     return true;
   }
 
   /* ---------- Loading: the last copy at once, then the current one ---------- */
-  const page = document.getElementById('projectPage');
+  const page = document.getElementById('projectPage') || (document.body.dataset.project && document.getElementById('main'));
   let shown = '';
   function show(raw) {
     if (raw === shown) return;
@@ -205,7 +245,7 @@
     if (page) page.replaceChildren(el('div', { class: 'case-missing' },
       el('h1', {}, 'Case study unavailable.'),
       el('p', { class: 'section-intro' }, 'This project does not exist, or it could not be loaded right now.'),
-      el('a', { class: 'btn btn-quiet', href: 'index.html#projects' }, 'Back to projects')));
+      el('a', { class: 'btn btn-quiet', href: `${base}index.html#projects` }, 'Back to projects')));
   }
   document.getElementById('tryAgain')?.addEventListener('click', () => location.reload());
   try { const saved = localStorage.getItem(CACHE); if (saved) show(saved); } catch { try { localStorage.removeItem(CACHE); } catch { /* storage is blocked */ } }

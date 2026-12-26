@@ -54,13 +54,19 @@
       { name: 'logo_url', label: 'Logo', type: 'image' },
       { name: 'live_url', label: 'Live demo link' },
       { name: 'github_url', label: 'GitHub link' },
-      { name: 'page_url', label: 'Own case study page', hint: 'Your first six projects use their own designed page. Leave this empty for new projects, and the page is built from the fields below.' },
+      { name: 'page_url', label: 'Case study address', hint: 'Leave this empty for new projects. The first eight have their own address, such as projects/shopdesk.html.' },
+      { name: 'card_text', label: 'Home page card: description', hint: 'Leave empty to use the one-line summary below.' },
+      { name: 'card_tech', label: 'Home page card: tech stack', hint: 'Leave empty to use the first six from the tech stack below.' },
+      { name: 'cover_alt', label: 'Cover image description', hint: 'What the image shows, for people who cannot see it.' },
       { name: 'subtitle', label: 'Case study: one-line summary' },
-      { name: 'overview', label: 'Case study: overview', type: 'lines', hint: 'One paragraph per line.' },
+      { name: 'facts', label: 'Case study: quick facts', type: 'lines', hint: 'One per line, written as Name: text. For example, Date: Apr 2026' },
+      { name: 'overview', label: 'Case study: overview', type: 'lines', hint: 'One paragraph per line. Put ** on both sides of words to make them bold.' },
+      { name: 'architecture_intro', label: 'Case study: architecture introduction', type: 'long' },
+      { name: 'architecture', label: 'Case study: architecture diagram', type: 'lines', hint: 'One layer per line, from top to bottom, written as Layer: Part = what it does | Part = what it does. A line starting with # begins a second diagram with that heading.' },
       { name: 'workflow', label: 'Case study: workflow', type: 'lines', hint: 'One step per line, written as Title: description.' },
       { name: 'details', label: 'Case study: key details', type: 'lines', hint: 'One per line, written as Title: description.' },
-      { name: 'stack', label: 'Case study: tech stack', type: 'lines', hint: 'One per line.' },
-      { name: 'gallery', label: 'Case study: screenshots', type: 'images' }, published] },
+      { name: 'stack', label: 'Case study: tech stack', type: 'lines', hint: 'One group per line, written as Frontend: React, TypeScript. Or one technology per line.' },
+      { name: 'gallery', label: 'Case study: screenshots', type: 'images', hint: 'One per line. To add a caption, type | and the caption after the address. A line starting with # replaces the heading Screens.' }, published] },
     skill_groups: { title: 'Skills', one: 'skill group', about: row => row.items.join(', '), fields: [
       { name: 'title', label: 'Group name', need: true }, { name: 'items', label: 'Skills', type: 'lines', hint: 'One per line.' }, published] },
     experiences: { title: 'Experience', one: 'experience', about: row => row.period, fields: [
@@ -127,7 +133,7 @@
     const many = spec.type === 'images', files = many || spec.type === 'image' || spec.type === 'pdf';
     const long = many || spec.type === 'lines' || spec.type === 'long';
     const text = Array.isArray(value) ? value.join('\n') : value || '';
-    const input = long ? el('textarea', { ...common, rows: spec.type === 'long' ? 4 : 5 }) : el('input', { ...common, type: 'text', pattern: spec.pattern });
+    const input = long ? el('textarea', { ...common, rows: spec.type === 'long' ? 4 : Math.min(14, Math.max(5, text.split('\n').length + 2)) }) : el('input', { ...common, type: 'text', pattern: spec.pattern });
     input.value = text;
     const lines = () => input.value.split('\n').map(line => line.trim()).filter(Boolean);
     const read = () => many || spec.type === 'lines' ? lines() : input.value.trim();
