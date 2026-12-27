@@ -440,11 +440,11 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
   "gallery": [
    "src/assets/project-shots/samvahi-screens.webp | Settings in the dark theme, and the home screen in the light theme. The amounts are samples."
   ],
-  "live_url": "https://github.com/navarojreddy48/samvahi/releases/download/v0.1.0/samvahi-0.1.0.apk",
+  "live_url": "https://github.com/navarojreddy48/samvahi/releases/download/v0.2.0/samvahi-0.2.0.apk",
   "logo_url": "src/assets/project-logos/samvahi.svg",
   "overview": [
    "Money between friends and family usually lives in chat messages and memory. Samvahi keeps it in one place and answers five questions: what is mine, what I’m holding for others, what others hold for me, what I owe and what I’m owed.",
-   "Private records work with no account and no connection. When two people want the same balance, they can open a shared account where each entry needs the other person’s approval, or a shared group that splits bills.",
+   "Private records work with no account and no connection. If money is lent both ways with one person, it cancels out and only the difference is shown. Two people can also link with a 6-digit code, so new loans between them are approved by both, and shared groups split bills.",
    "The app never moves, holds or lends money. It is a small free release that has not had an independent security or legal review."
   ],
   "page_url": "projects/samvahi.html",
@@ -452,7 +452,7 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
   "subtitle": "Private records of money between you and people you know",
   "workflow": [
    "Add a private record: Note money lent or borrowed, with a due date and a reminder. No account is needed.",
-   "Invite someone: Sign in with Google and share an invitation for a two-person account or a group.",
+   "Invite someone: Sign in with Google and link a person with a 6-digit code, or send an invitation to a group.",
    "Add a shared entry: It is saved on the phone first and sent when there is a connection.",
    "The other person decides: An entry counts only after they approve it, so both people see the same balance.",
    "Settle up: The receiver confirms a payment. Mistakes are handled with disputes and corrections.",
@@ -471,7 +471,7 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
    "Date: Dec 2026",
    "Type: Android app",
    "Runs on: Android 8 or later, for adults",
-   "Status: Version 0.1.0, free release"
+   "Status: Version 0.2.0, free release"
   ],
   "architecture_intro": "Private records stay on the phone. Shared money lives on a server that checks every change, and the app can only read those tables.",
   "architecture": [
