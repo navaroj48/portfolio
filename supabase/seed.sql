@@ -440,11 +440,12 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
   "gallery": [
    "src/assets/project-shots/samvahi-screens.webp | Settings in the dark theme, and the home screen in the light theme. The amounts are samples."
   ],
-  "live_url": "https://github.com/navarojreddy48/samvahi/releases/download/v0.2.0/samvahi-0.2.0.apk",
+  "live_url": "https://github.com/navarojreddy48/samvahi/releases/download/v0.4.0/samvahi-0.4.0.apk",
   "logo_url": "src/assets/project-logos/samvahi.svg",
   "overview": [
    "Money between friends and family usually lives in chat messages and memory. Samvahi keeps it in one place and answers five questions: what is mine, what I’m holding for others, what others hold for me, what I owe and what I’m owed.",
-   "Private records work with no account and no connection. If money is lent both ways with one person, it cancels out and only the difference is shown. Two people can also link with a 6-digit code, so new loans between them are approved by both, and shared groups split bills.",
+   "Private records work with no account and no connection. If money is lent both ways with one person, it cancels out and only the difference is shown. Two people can also link with a 6-digit code or a QR code, so new loans between them are approved by both, and shared groups split bills.",
+   "With Google sign-in, records are also saved online. That copy is protected by the sign-in, not by a passphrase, so whoever runs the server can read it. A guest’s records stay on the phone.",
    "The app never moves, holds or lends money. It is a small free release that has not had an independent security or legal review."
   ],
   "page_url": "projects/samvahi.html",
@@ -452,11 +453,11 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
   "subtitle": "Private records of money between you and people you know",
   "workflow": [
    "Add a private record: Note money lent or borrowed, with a due date and a reminder. No account is needed.",
-   "Invite someone: Sign in with Google and link a person with a 6-digit code, or send an invitation to a group.",
+   "Invite someone: Sign in with Google and link a person with a 6-digit code or a QR code. One group code lets several people ask to join, and the admin approves each one.",
    "Add a shared entry: It is saved on the phone first and sent when there is a connection.",
    "The other person decides: An entry counts only after they approve it, so both people see the same balance.",
    "Settle up: The receiver confirms a payment. Mistakes are handled with disputes and corrections.",
-   "Back up: A passphrase-protected backup can bring private records back on another phone."
+   "Back up: Signed-in records are saved online and come back on a new phone. A passphrase-protected backup file works without an account."
   ],
   "cover_url": "src/assets/project-covers/samvahi.webp",
   "published": true,
@@ -471,15 +472,15 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
    "Date: Dec 2026",
    "Type: Android app",
    "Runs on: Android 8 or later, for adults",
-   "Status: Version 0.2.0, free release"
+   "Status: Version 0.4.0, free release"
   ],
-  "architecture_intro": "Private records stay on the phone. Shared money lives on a server that checks every change, and the app can only read those tables.",
+  "architecture_intro": "A guest’s records stay on the phone, and a signed-in person’s are also saved online. Shared money lives on a server that checks every change, and the app can only read those tables.",
   "architecture": [
    "App: Flutter and Riverpod = Home, People, Groups and Activity",
    "On the phone: Drift over SQLCipher = Encrypted private records | Android Keystore = Protects the database keys | Outbox = Shared entries waiting to be sent",
-   "Server: Database functions = Check permission and version for each change | Google sign-in = Only needed for shared accounts and groups",
+   "Server: Database functions = Check permission and version for each change | Google sign-in = Needed for online backup, shared accounts and groups",
    "Data: Supabase PostgreSQL = Row-level security on shared records",
-   "Notifications: Edge Function and Firebase = No names or amounts in the message"
+   "Notifications: Edge Function and Firebase = No amounts or notes in the message"
   ]
  },
  {
@@ -493,10 +494,10 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
   ],
   "title": "AegisVault",
   "details": [
-   "No internet permission: The app can’t send files anywhere by itself. They leave only when the owner exports, shares or backs them up.",
+   "No internet permission: The app can’t send files anywhere by itself. They leave only when the owner exports, shares, prints or backs them up.",
    "A new key each time: Every imported file and every note save gets a fresh random key.",
    "Tampering is detected: Files that were changed or damaged are refused instead of being shown.",
-   "Tested: More than 160 automated tests cover the app, and its encryption comes from Google Tink and Bouncy Castle."
+   "Tested: More than 240 automated tests cover the app, and its encryption comes from Google Tink and Bouncy Castle."
   ],
   "gallery": [
    "src/assets/project-shots/aegisvault-setup.webp | The welcome screen, and choosing how a new vault is protected.",
@@ -508,6 +509,7 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
    "AegisVault is a private place on a phone for ID documents, financial papers, personal photos, videos and notes. Everything is encrypted before it is saved, and opens only when the vault is unlocked.",
    "It works fully offline. There is no account, no cloud, no ads and no tracking, and the app doesn’t ask for internet access.",
    "It has two vaults. Blackbox is for everyday files and opens with a passphrase or fingerprint. Fortress also needs a key held in the phone’s security hardware, so copying its files to another device isn’t enough to open them.",
+   "It also keeps saved logins and the 6-digit codes many websites ask for, which work offline and can be added by scanning a QR code.",
    "The app has not been independently audited. Its known limits are written down in the repository."
   ],
   "page_url": "projects/aegisvault.html",
@@ -515,8 +517,8 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
   "subtitle": "An offline, encrypted vault for notes, photos, documents and videos",
   "workflow": [
    "Create a vault: Choose Blackbox, Fortress or both, and set a passphrase for each.",
-   "Write down the recovery code: It is the only way back in without the passphrase. Nobody can reset a vault.",
-   "Add files: Import or share files into the vault, write a note, or scan a page with the camera.",
+   "Write down the recovery code: It opens the vault without the passphrase, and nobody can reset a vault. It can be split into three parts, and any two make the code.",
+   "Add files: Import or share files into the vault, write a note, save a login, or scan a page with the camera.",
    "Open them inside the app: Images, PDFs, text and videos are checked and shown without saving an unencrypted copy.",
    "Lock: The vault locks itself, screenshots are blocked, and wrong passphrases bring a growing delay.",
    "Back up: An encrypted backup and the recovery code restore the files on a new phone."
@@ -532,11 +534,11 @@ select meta, slug, stack, title, details, gallery, live_url, logo_url, overview,
    "Date: Dec 2026",
    "Type: Android app",
    "Runs on: Android 11 or later",
-   "Status: Version 1.1.3, free release"
+   "Status: Version 1.4.1, free release"
   ],
   "architecture_intro": "Nothing leaves the phone, so the design is about keys. The passphrase unlocks one key, which unlocks a separate key for every file.",
   "architecture": [
-   "App: Kotlin and Jetpack Compose = Notes, viewers, camera scan, folders and Trash",
+   "App: Kotlin and Jetpack Compose = Notes, logins, viewers, camera scan, folders and Trash",
    "Unlocking: Argon2id = Turns the passphrase into a key | Android Keystore = Hardware key for Fortress and fingerprint",
    "Encryption: XChaCha20-Poly1305 = Keys and the file list | AES-GCM streaming = Files and notes, each with its own key",
    "Storage: Blackbox = Everyday private files | Fortress = Most sensitive files",
